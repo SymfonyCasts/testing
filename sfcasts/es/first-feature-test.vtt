@@ -1,0 +1,216 @@
+WEBVTT
+
+00:00:01.086 --> 00:00:05.726 align:middle
+Antes de escribir nuestra primera prueba, repasemos
+los tres tipos de pruebas más habituales.
+
+00:00:06.466 --> 00:00:09.266 align:middle
+En el directorio « tests/ »,
+me gusta crear un directorio
+
+00:00:09.266 --> 00:00:11.836 align:middle
+para cada tipo: así se
+distinguen mejor a simple vista.
+
+00:00:12.516 --> 00:00:14.366 align:middle
+Crea el primer directorio: « Unit/ ».
+
+00:00:15.216 --> 00:00:19.526 align:middle
+A modo de repaso, las pruebas unitarias prueban
+una sola unidad —normalmente una clase—
+
+00:00:19.936 --> 00:00:23.176 align:middle
+y cualquier dependencia compleja
+que tenga esa clase la simulas.
+
+00:00:23.856 --> 00:00:25.496 align:middle
+Son las pruebas más rápidas de ejecutar.
+
+00:00:25.926 --> 00:00:31.126 align:middle
+Para organizarlas, reproduzco la estructura de espacios
+de nombres del directorio src/ dentro de Unit/.
+
+00:00:31.946 --> 00:00:36.196 align:middle
+El siguiente tipo son las pruebas de
+integración: crea un directorio Integration/.
+
+00:00:36.696 --> 00:00:40.436 align:middle
+Estas inician un núcleo de Symfony, lo que
+te da acceso al contenedor de servicios.
+
+00:00:40.826 --> 00:00:42.716 align:middle
+En su mayor parte, no necesitan simulaciones...
+
+00:00:42.826 --> 00:00:47.506 align:middle
+con algunas excepciones, como simular las
+respuestas HTTP de una API a la que recurres.
+
+00:00:48.056 --> 00:00:51.966 align:middle
+Son un poco más lentas que las pruebas unitarias,
+sobre todo porque pueden acceder a la base de datos.
+
+00:00:52.596 --> 00:00:57.526 align:middle
+Al igual que con las pruebas unitarias, reproduzco la estructura
+de espacios de nombres de src/ dentro de Integration/.
+
+00:00:58.336 --> 00:01:02.066 align:middle
+El último tipo, y el tema central de este curso, son las
+pruebas de extremo a extremo —o de funcionalidades—:
+
+00:01:02.066 --> 00:01:04.526 align:middle
+crea un directorio Feature/.
+
+00:01:05.016 --> 00:01:09.206 align:middle
+Suelen ser las más lentas, porque realizan
+peticiones reales a tu aplicación.
+
+00:01:09.736 --> 00:01:13.696 align:middle
+Pero hay un montón de herramientas geniales que
+podemos usar para acelerarlas, y hablaremos de ellas.
+
+00:01:14.176 --> 00:01:18.826 align:middle
+Las nombro por característica: algo
+así como BookRepairTest o HomepageTest.
+
+00:01:19.086 --> 00:01:22.566 align:middle
+Solo uso subdirectorios cuando agrupo
+un conjunto de características.
+
+00:01:23.286 --> 00:01:26.256 align:middle
+Para crear nuestra primera prueba,
+ve a tu terminal y ejecuta:
+
+00:01:26.366 --> 00:01:31.196 align:middle
+symfony console make:test Esto nos ofrece
+varias opciones entre las que elegir.
+
+00:01:31.596 --> 00:01:33.466 align:middle
+TestCase es para pruebas unitarias.
+
+00:01:33.766 --> 00:01:38.266 align:middle
+KernelTestCase, con acceso a los servicios
+de Symfony, es para pruebas de integración.
+
+00:01:38.676 --> 00:01:41.026 align:middle
+Y WebTestCase es la que
+nos interesa ahora mismo.
+
+00:01:41.356 --> 00:01:42.496 align:middle
+No te preocupes por las dos últimas.
+
+00:01:43.186 --> 00:01:46.056 align:middle
+Elige WebTestCase y asígnale
+el nombre HomepageTest.
+
+00:01:47.196 --> 00:01:47.976 align:middle
+¡Vamos a echarle un vistazo!
+
+00:01:48.296 --> 00:01:51.856 align:middle
+Se ha creado directamente en
+tests/, así que muévelo a Feature/
+
+00:01:51.926 --> 00:01:55.266 align:middle
+y asegúrate de que su espacio de
+nombres sea ahora App\Tests\Feature.
+
+00:01:56.066 --> 00:02:01.576 align:middle
+Ya nos ha generado una prueba inicial: primero,
+cambia el nombre del método a testHomepageLoads():
+
+00:02:02.026 --> 00:02:05.086 align:middle
+Como esta clase hereda de
+WebTestCase de FrameworkBundle,
+
+00:02:05.336 --> 00:02:08.856 align:middle
+tenemos acceso a herramientas especiales
+para realizar peticiones a nuestra app.
+
+00:02:09.326 --> 00:02:11.826 align:middle
+Ten en cuenta que esto inicia
+el núcleo de tu app en memoria:
+
+00:02:11.986 --> 00:02:14.206 align:middle
+no está cargando un navegador
+web ni nada por el estilo.
+
+00:02:14.656 --> 00:02:16.866 align:middle
+Eso hace que estas pruebas
+sean lo más rápidas posible,
+
+00:02:17.096 --> 00:02:19.406 align:middle
+ya que no hay que cargar nada
+como Chrome en segundo plano.
+
+00:02:20.326 --> 00:02:27.066 align:middle
+Ejecutemos esto y veamos qué pasa:
+symfony php bin/phpunit ¡Un error!
+
+00:02:27.256 --> 00:02:29.466 align:middle
+Tiene sentido: no hemos
+cambiado nada en el stub.
+
+00:02:29.966 --> 00:02:32.356 align:middle
+Nos dice que el selector h1 que contiene
+
+00:02:32.356 --> 00:02:36.306 align:middle
+«Hello World» ha fallado, en
+la línea 15 de HomepageTest.
+
+00:02:36.956 --> 00:02:38.026 align:middle
+Echa un vistazo a esa línea.
+
+00:02:38.396 --> 00:02:42.286 align:middle
+La afirmación de encima sí que pasó:
+obtuvimos un 200 en nuestra página de inicio.
+
+00:02:42.586 --> 00:02:43.206 align:middle
+¡Genial!
+
+00:02:43.466 --> 00:02:46.746 align:middle
+Pero claro, no tenemos «Hello
+World» en una etiqueta h1.
+
+00:02:47.336 --> 00:02:48.596 align:middle
+Entonces, ¿qué podemos probar?
+
+00:02:48.986 --> 00:02:50.536 align:middle
+Mira la página de inicio en tu navegador.
+
+00:02:50.946 --> 00:02:54.166 align:middle
+Vamos a comprobar que el título de la página
+incluya «Reparación de naves espaciales»
+
+00:02:54.506 --> 00:02:56.966 align:middle
+y que «Reserva una reparación»
+aparezca en la barra de navegación.
+
+00:02:57.646 --> 00:03:00.186 align:middle
+Vuelve a la prueba y
+sustituye la afirmación h1
+
+00:03:00.326 --> 00:03:04.886 align:middle
+por $this->assertPageTitleContains('Starship
+repair').
+
+00:03:05.646 --> 00:03:11.556 align:middle
+A continuación, añade una afirmación sobre un
+elemento HTML: $this->assertSelectorTextContains().
+
+00:03:11.966 --> 00:03:16.926 align:middle
+El selector es el elemento HTML que queremos comprobar:
+nav, porque esa es nuestra barra de navegación.
+
+00:03:17.506 --> 00:03:23.926 align:middle
+Y queremos que contenga «Reserva una reparación»:
+Ejecuta de nuevo el conjunto de pruebas: ¡Aprobado!
+
+00:03:24.156 --> 00:03:25.896 align:middle
+5 afirmaciones: todo va bien.
+
+00:03:26.546 --> 00:03:29.516 align:middle
+Esta ha sido fácil, ya que la página
+de inicio es una página estática.
+
+00:03:29.956 --> 00:03:32.976 align:middle
+Siguiente paso: ¡vamos a probar una
+página que necesite la base de datos!
