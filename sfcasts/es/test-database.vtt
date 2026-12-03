@@ -1,0 +1,191 @@
+WEBVTT
+
+00:00:01.106 --> 00:00:03.566 align:middle
+Vamos a añadir una prueba funcional
+que utilice la base de datos.
+
+00:00:03.986 --> 00:00:06.106 align:middle
+Nuestro primer objetivo
+es la página de un barco.
+
+00:00:06.366 --> 00:00:10.556 align:middle
+En el navegador, haz clic en «Barcos atracados»
+y, a continuación, en «USS Espresso».
+
+00:00:11.056 --> 00:00:13.826 align:middle
+Comprobaremos que esta página se
+cargue y muestre el texto correcto.
+
+00:00:14.336 --> 00:00:16.426 align:middle
+Ve a tu terminal y crea una nueva prueba:
+
+00:00:16.566 --> 00:00:22.446 align:middle
+symfony console make:test Vuelve a elegir
+« WebTestCase » y llámala « ShipTest ».
+
+00:00:22.776 --> 00:00:26.196 align:middle
+Recuerda que se crea directamente en «
+tests/ », así que muévela a « Feature/ ».
+
+00:00:26.566 --> 00:00:28.816 align:middle
+Esta clase probará todo lo
+relacionado con los barcos:
+
+00:00:29.086 --> 00:00:31.566 align:middle
+ahora la página de detalles y, más
+adelante, la página de listado.
+
+00:00:32.256 --> 00:00:34.726 align:middle
+Cambia el nombre del método
+stub a « testShowsShip() ».
+
+00:00:35.386 --> 00:00:36.566 align:middle
+Primero, necesitamos la URL.
+
+00:00:36.866 --> 00:00:42.196 align:middle
+Seamos un poco ingenuos y la cojamos
+directamente del navegador: /ships/uss-espresso.
+
+00:00:42.626 --> 00:00:44.136 align:middle
+Pégala en la llamada a request().
+
+00:00:44.806 --> 00:00:50.476 align:middle
+Mantén assertResponseIsSuccessful() y cambia la
+afirmación h1 para que busque «USS Espresso».
+
+00:00:53.016 --> 00:00:59.116 align:middle
+A continuación, añade $this->assertAnySelectorTextContains():
+esto revisa todas las etiquetas p
+
+00:00:59.116 --> 00:01:00.966 align:middle
+de la página, no solo la primera.
+
+00:01:01.366 --> 00:01:06.896 align:middle
+Pasa p y «Latte-class», ya que sé que el modelo
+está en una etiqueta p: Ejecuta las pruebas:
+
+00:01:07.266 --> 00:01:11.806 align:middle
+symfony php bin/phpunit ¡Un error!
+
+00:01:12.016 --> 00:01:13.496 align:middle
+«no such table: ship».
+
+00:01:13.726 --> 00:01:14.926 align:middle
+Es un error 500.
+
+00:01:15.456 --> 00:01:18.456 align:middle
+El motivo es que nuestras pruebas
+usan una base de datos independiente.
+
+00:01:18.736 --> 00:01:21.696 align:middle
+Abre el archivo .env y echa
+un vistazo a DATABASE_URL.
+
+00:01:22.116 --> 00:01:29.556 align:middle
+Es SQLite, y el archivo en el que almacena la
+base de datos es var/data_%kernel.environment%.db.
+
+00:01:30.196 --> 00:01:33.776 align:middle
+Mira en el directorio var/:
+ahí está data_dev.db,
+
+00:01:33.996 --> 00:01:38.196 align:middle
+que contiene todos nuestros
+fixtures, y un nuevo data_test.db.
+
+00:01:38.856 --> 00:01:41.016 align:middle
+La base de datos de pruebas
+se creó automáticamente...
+
+00:01:41.226 --> 00:01:42.396 align:middle
+pero no se le ha metido nada.
+
+00:01:42.496 --> 00:01:43.866 align:middle
+Ni tablas, ni naves.
+
+00:01:44.406 --> 00:01:49.076 align:middle
+Por cierto, echa un vistazo a cómo son
+nuestras entidades: en src/Entity/, está Ship,
+
+00:01:49.336 --> 00:01:51.026 align:middle
+la entidad que vamos a
+comprobar en esta prueba.
+
+00:01:51.026 --> 00:01:55.366 align:middle
+Y ya tenemos instalado Zenstruck Foundry,
+con algunas fábricas, como ShipFactory.
+
+00:01:55.896 --> 00:01:58.456 align:middle
+Luego, en src/Story/, abre AppStory.
+
+00:01:58.806 --> 00:02:01.786 align:middle
+Aquí están los datos de los fixtures
+de desarrollo para todas las naves:
+
+00:02:02.006 --> 00:02:04.066 align:middle
+de ahí viene la USS Espresso.
+
+00:02:04.696 --> 00:02:08.316 align:middle
+Así que, para nuestra prueba, vamos a
+cargar los fixtures en el entorno de pruebas:
+
+00:02:08.766 --> 00:02:17.766 align:middle
+symfony console foundry:load-fixtures
+--env=test Ejecuta las pruebas: ¡Todo bien!
+
+00:02:18.136 --> 00:02:19.556 align:middle
+Pero hay algunos problemas aquí.
+
+00:02:19.926 --> 00:02:22.426 align:middle
+En primer lugar, siempre tenemos que
+acordarnos de ejecutar ese comando.
+
+00:02:22.936 --> 00:02:28.526 align:middle
+Borra var/data_test.db —como en un clon
+nuevo— y vuelve a ejecutar las pruebas...
+
+00:02:29.426 --> 00:02:30.766 align:middle
+fallan con el mismo error.
+
+00:02:31.276 --> 00:02:34.096 align:middle
+Tener que cargar los fixtures antes de
+cada ejecución de pruebas es un rollo.
+
+00:02:34.686 --> 00:02:37.196 align:middle
+En segundo lugar, ¿de
+dónde sale el USS Espresso?
+
+00:02:37.576 --> 00:02:40.666 align:middle
+Bueno, sabemos que está en nuestros fixtures,
+pero los fixtures cambian con el tiempo:
+
+00:02:41.136 --> 00:02:43.566 align:middle
+AppStory es en realidad para
+nuestros datos de desarrollo.
+
+00:02:43.986 --> 00:02:46.986 align:middle
+Hay una desconexión entre la
+prueba y la nave de la que depende.
+
+00:02:47.646 --> 00:02:50.176 align:middle
+La propia prueba debería
+definir la nave que necesita.
+
+00:02:50.716 --> 00:02:54.456 align:middle
+Y tercero, imagina que una prueba que se
+ejecutó antes que esta borró esa nave.
+
+00:02:55.106 --> 00:02:58.156 align:middle
+Ahora esta prueba falla, porque el
+«ship» ya no está en la base de datos.
+
+00:02:58.486 --> 00:03:02.056 align:middle
+Lo que necesitamos es una forma de restablecer
+la base de datos antes de cada prueba,
+
+00:03:02.256 --> 00:03:07.206 align:middle
+y que cada prueba cree sus propios datos en lugar
+de depender del comando « foundry:load-fixtures ».
+
+00:03:07.676 --> 00:03:09.686 align:middle
+A continuación: ¡vamos a hacerlo con Foundry!
