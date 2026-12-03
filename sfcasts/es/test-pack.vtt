@@ -1,0 +1,290 @@
+WEBVTT
+
+00:00:00.096 --> 00:00:03.706 align:middle
+¡Hola, amigos!
+
+00:00:03.976 --> 00:00:06.926 align:middle
+¡Bienvenidos a nuestro curso sobre pruebas de
+extremo a extremo para aplicaciones con Symfony!
+
+00:00:07.566 --> 00:00:11.426 align:middle
+Las pruebas de extremo a extremo —yo suelo llamarlas
+«pruebas de funcionalidades», y así es como las llamaremos
+
+00:00:11.426 --> 00:00:14.166 align:middle
+en este curso— son mis pruebas
+favoritas a la hora de programarlas.
+
+00:00:14.626 --> 00:00:19.766 align:middle
+Imitan lo que tus usuarios hacen realmente en
+tu sitio web: visitar páginas, ver resultados,
+
+00:00:19.906 --> 00:00:21.846 align:middle
+hacer clic en botones, enviar formularios...
+
+00:00:21.966 --> 00:00:22.796 align:middle
+lo auténtico.
+
+00:00:23.416 --> 00:00:28.046 align:middle
+Una vez que tienes todo bien configurado, también me
+parecen las pruebas más fáciles y divertidas de escribir.
+
+00:00:28.686 --> 00:00:34.326 align:middle
+No hay que simular nada ni lidiar con dependencias:
+solo dices «ve a esta URL, haz clic en estos botones,
+
+00:00:34.506 --> 00:00:38.296 align:middle
+rellena este formulario» y luego
+compruebas lo que esperas ver después.
+
+00:00:38.816 --> 00:00:40.596 align:middle
+Además, son geniales para
+la asistencia técnica.
+
+00:00:40.856 --> 00:00:44.996 align:middle
+Cuando un cliente te informa de un problema,
+normalmente te dice los pasos para reproducirlo:
+
+00:00:45.216 --> 00:00:49.196 align:middle
+«Fui a esta página, rellené este formulario,
+hice clic en “Enviar” y me salió un error».
+
+00:00:49.766 --> 00:00:52.516 align:middle
+Escribe una prueba de funcionalidad
+que siga esos pasos exactos.
+
+00:00:52.676 --> 00:00:56.796 align:middle
+Ahora tienes un caso de prueba que falla:
+corrige el error, comprueba que la prueba pasa,
+
+00:00:57.056 --> 00:00:59.086 align:middle
+y luego responde al cliente para
+decirle que ya está solucionado.
+
+00:00:59.836 --> 00:01:02.656 align:middle
+Para empezar, descárgate el
+código del curso desde esta página
+
+00:01:02.826 --> 00:01:04.636 align:middle
+y sigue las instrucciones de
+README.md para configurarlo todo.
+
+00:01:05.176 --> 00:01:11.366 align:middle
+Cuando estés listo, inicia el servidor web: symfony
+serve -d Abre la aplicación en tu navegador y...
+
+00:01:11.756 --> 00:01:13.306 align:middle
+¡saluda a Shipshape!
+
+00:01:13.576 --> 00:01:16.646 align:middle
+Es un muelle de reparación de naves
+espaciales, y esta es la página de inicio.
+
+00:01:17.196 --> 00:01:21.876 align:middle
+Haz clic en «Naves en el muelle» en la barra de navegación superior
+para ver todas las naves que están esperando a ser reparadas.
+
+00:01:22.386 --> 00:01:24.926 align:middle
+Cada ficha muestra los fallos
+detectados en la nave…
+
+00:01:25.146 --> 00:01:26.296 align:middle
+y esta está en perfecto estado.
+
+00:01:27.046 --> 00:01:29.356 align:middle
+Haz clic en la ficha de una
+nave para ir a su página.
+
+00:01:29.756 --> 00:01:34.166 align:middle
+Aquí, haz clic en «Ejecuta diagnóstico
+completo»: comprueba cada sistema, uno por uno.
+
+00:01:34.866 --> 00:01:38.636 align:middle
+Esto se ejecuta mediante JavaScript, y
+ya veremos cómo probarlo en detalle.
+
+00:01:39.376 --> 00:01:42.036 align:middle
+Como usuario anónimo, también
+puedes reservar una reparación:
+
+00:01:42.316 --> 00:01:44.796 align:middle
+haz clic en «Reservar una reparación»
+justo aquí, en la página de la nave.
+
+00:01:45.196 --> 00:01:47.166 align:middle
+El formulario ya tiene seleccionada esta nave.
+
+00:01:47.606 --> 00:01:50.256 align:middle
+Envía el formulario sin
+rellenar nada más y... aparecen
+
+00:01:50.506 --> 00:01:51.736 align:middle
+errores de validación.
+
+00:01:51.896 --> 00:01:53.596 align:middle
+¡Un buen punto de partida
+para hacer algunas pruebas!
+
+00:01:54.406 --> 00:01:58.836 align:middle
+Ahora rellénalo de verdad: usa
+quick@espresso.space como correo electrónico,
+
+00:01:59.216 --> 00:02:01.696 align:middle
+deja la prioridad en «Normal»
+y, en «¿Qué le pasa?»,
+
+00:02:01.826 --> 00:02:04.166 align:middle
+escribe «¡El núcleo warp
+huele a café quemado!».
+
+00:02:04.956 --> 00:02:06.466 align:middle
+Haz clic en «Reservar reparación» y…
+
+00:02:06.756 --> 00:02:10.796 align:middle
+nos redirige a la página de la nave con un mensaje
+emergente: ¡nuestros ingenieros ya están en ello!
+
+00:02:11.536 --> 00:02:13.056 align:middle
+El formulario también ha enviado un correo.
+
+00:02:13.526 --> 00:02:16.356 align:middle
+En la barra de herramientas de depuración web,
+pasa el cursor por encima del código de estado:
+
+00:02:16.896 --> 00:02:19.366 align:middle
+muestra la petición POST que
+nos ha redirigido hasta aquí.
+
+00:02:19.736 --> 00:02:24.636 align:middle
+Haz clic en su token para abrir esa petición en el perfilador y, a
+continuación, haz clic en «Correos electrónicos» a la izquierda:
+
+00:02:25.256 --> 00:02:27.606 align:middle
+nos han enviado un correo de confirmación.
+
+00:02:28.026 --> 00:02:30.136 align:middle
+Y si hubiéramos elegido
+la prioridad «Crítica»,
+
+00:02:30.316 --> 00:02:33.036 align:middle
+los ingenieros también habrían
+recibido una notificación inmediata.
+
+00:02:33.456 --> 00:02:34.666 align:middle
+Los ingenieros también pueden iniciar sesión.
+
+00:02:35.066 --> 00:02:39.996 align:middle
+Haz clic en «Inicio de sesión de ingeniero» en la barra de navegación:
+justo debajo del formulario aparecen algunos usuarios de demostración.
+
+00:02:40.436 --> 00:02:44.886 align:middle
+Inicia sesión como scotty@shipshape.space
+con la contraseña engage.
+
+00:02:45.946 --> 00:02:48.306 align:middle
+A Scotty le aparece un nuevo enlace «Cola
+de reparaciones» en la barra de navegación.
+
+00:02:48.966 --> 00:02:51.096 align:middle
+Haz clic en él para ver todas
+las reparaciones enviadas...
+
+00:02:51.196 --> 00:02:52.436 align:middle
+con la nuestra al final de la lista.
+
+00:02:52.906 --> 00:02:53.836 align:middle
+Después, haz clic en «Cerrar sesión».
+
+00:02:54.896 --> 00:02:58.926 align:middle
+Por último, hay una API con la misma
+funcionalidad que la interfaz web.
+
+00:02:59.276 --> 00:03:02.806 align:middle
+En la barra de direcciones, ve a /api/ships.
+
+00:03:03.376 --> 00:03:07.736 align:middle
+Voy a marcar «Pretty print» para que se vea
+mejor: una lista de todas las naves en formato JSON.
+
+00:03:08.306 --> 00:03:11.186 align:middle
+Ahora prueba con /api/tickets...
+
+00:03:12.746 --> 00:03:17.636 align:middle
+¡Un 401! Eso es solo para ingenieros
+y requiere un token de API.
+
+00:03:18.566 --> 00:03:19.536 align:middle
+¡Este ha sido el recorrido rápido!
+
+00:03:19.786 --> 00:03:22.896 align:middle
+Vamos a añadir pruebas de extremo a
+extremo para todas estas funciones.
+
+00:03:23.036 --> 00:03:27.796 align:middle
+Y no vamos a cambiar nada del código de la app:
+en este curso, solo vamos a escribir las pruebas.
+
+00:03:28.656 --> 00:03:30.586 align:middle
+Primero, necesitamos algunas
+herramientas de pruebas.
+
+00:03:30.946 --> 00:03:37.866 align:middle
+En tu terminal, ejecuta: symfony composer
+require symfony/test-pack Se trata de un conjunto
+
+00:03:37.866 --> 00:03:40.826 align:middle
+de dependencias que proporcionan buenas
+herramientas de pruebas para Symfony.
+
+00:03:41.306 --> 00:03:46.906 align:middle
+Para ver qué tenemos, ejecuta: git status Se han
+añadido algunas cosas a .gitignore, y, por supuesto,
+
+00:03:46.906 --> 00:03:50.936 align:middle
+composer.json, composer.lock
+y symfony.lock han cambiado.
+
+00:03:51.496 --> 00:04:00.666 align:middle
+También tenemos un nuevo archivo .env.test, un script
+bin/phpunit, un directorio tests/ y phpunit.dist.xml,
+
+00:04:00.856 --> 00:04:03.066 align:middle
+que es la configuración para PHPUnit.
+
+00:04:03.866 --> 00:04:06.996 align:middle
+Ve a tu editor y abre .env.test.
+
+00:04:07.426 --> 00:04:09.966 align:middle
+Establece algunas variables de
+entorno específicas para las pruebas.
+
+00:04:10.576 --> 00:04:15.616 align:middle
+A continuación, echa un vistazo a phpunit.dist.xml:
+una configuración predeterminada sensata para empezar
+
+00:04:15.616 --> 00:04:17.666 align:middle
+con PHPUnit, añadida por su receta.
+
+00:04:18.286 --> 00:04:23.866 align:middle
+Por último, en composer.json, fíjate en los paquetes
+instalados en require-dev, al final de la página:
+
+00:04:24.256 --> 00:04:28.336 align:middle
+PHPUnit, el BrowserKit de Symfony
+y el CssSelector de Symfony.
+
+00:04:28.626 --> 00:04:30.956 align:middle
+Esa es la configuración por defecto
+para hacer pruebas con Symfony.
+
+00:04:31.846 --> 00:04:39.596 align:middle
+Veamos qué pasa cuando ejecutamos nuestras pruebas: symfony
+php bin/phpunit «¡No se ha ejecutado ninguna prueba!»
+
+00:04:39.996 --> 00:04:43.566 align:middle
+PHPUnit ya está en marcha, ahora
+solo tenemos que llenarlo de pruebas.
+
+00:04:44.036 --> 00:04:46.736 align:middle
+Siguiente paso: ¡vamos a crear nuestra
+primera prueba de funcionalidad!
