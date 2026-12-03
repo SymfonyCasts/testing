@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:01.066 --> 00:00:04.746 align:middle
+Tenemos una prueba para la página del barco, pero
+necesitamos una forma de restablecer la base de datos
+
+00:00:04.746 --> 00:00:08.306 align:middle
+y crear nuestros datos directamente dentro de la
+prueba, para que quede claro y fácil de leer.
+
+00:00:08.856 --> 00:00:10.776 align:middle
+La herramienta que he
+elegido es Zenstruck Foundry.
+
+00:00:11.166 --> 00:00:14.096 align:middle
+Ya la tenemos instalada y
+se integra con PHPUnit...
+
+00:00:14.516 --> 00:00:20.066 align:middle
+pero instalamos PHPUnit después de Foundry, así que la
+receta nunca llegó a añadir su configuración de PHPUnit.
+
+00:00:20.816 --> 00:00:27.006 align:middle
+La solución es reinstalar la receta: symfony
+composer recipe:install zenstruck/foundry
+
+00:00:27.006 --> 00:00:32.436 align:middle
+--force --reset Veamos
+qué ha cambiado con eso:
+
+00:00:32.436 --> 00:00:37.226 align:middle
+git status Ha restablecido nuestra
+configuración de Foundry y nuestro AppStory.
+
+00:00:37.636 --> 00:00:41.146 align:middle
+Echa un vistazo a AppStory:
+¡está completamente vacío!
+
+00:00:41.586 --> 00:00:47.526 align:middle
+Restaura ambos: git restore
+src/Story/AppStory.php Y:
+
+00:00:47.526 --> 00:00:52.716 align:middle
+git restore config/packages/zenstruck_foundry.yaml
+Comprueba git
+
+00:00:52.716 --> 00:00:53.496 align:middle
+status otra vez...
+
+00:00:54.216 --> 00:00:58.046 align:middle
+perfecto: solo ha cambiado phpunit.dist.xml.
+
+00:00:58.296 --> 00:01:02.226 align:middle
+Echa un vistazo rápido: la receta ha
+añadido unas cuantas líneas al final:
+
+00:01:02.726 --> 00:01:07.526 align:middle
+Esta es la extensión de PHPUnit de Foundry, y nos permite
+usar la función de restablecimiento de la base de datos
+
+00:01:07.556 --> 00:01:09.636 align:middle
+y las fábricas en nuestras pruebas.
+
+00:01:09.636 --> 00:01:10.806 align:middle
+¡Veamos cómo queda!
+
+00:01:11.086 --> 00:01:14.936 align:middle
+Por encima de la clase ShipTest,
+añade el atributo #[ResetDatabase].
+
+00:01:15.386 --> 00:01:20.026 align:middle
+Esto le indica a Foundry que reinicie la base
+de datos antes de cada prueba de esta clase.
+
+00:01:20.026 --> 00:01:26.456 align:middle
+A continuación, al principio de nuestra prueba, crea
+la nave que queramos: $ship = ShipFactory::createOne().
+
+00:01:26.456 --> 00:01:31.846 align:middle
+Foundry rellena los valores por defecto por ti:
+abre ShipFactory y echa un vistazo a defaults():
+
+00:01:32.496 --> 00:01:34.226 align:middle
+establece datos ficticios para todo.
+
+00:01:34.226 --> 00:01:39.776 align:middle
+Así que solo sobrescribimos los campos que esta prueba
+comprueba realmente: el nombre de la nave y el modelo.
+
+00:01:40.926 --> 00:01:46.966 align:middle
+Pasa 'name' => 'USS Espresso'
+y 'model' => 'Latte-class'.
+
+00:01:47.836 --> 00:01:51.396 align:middle
+Más abajo, en la petición, sabemos que el slug
+de la nave se genera a partir de su nombre...
+
+00:01:51.746 --> 00:01:57.036 align:middle
+pero tenemos la nave aquí mismo, así que vamos a
+asegurarnos del todo y usarla: '/ships/'.$ship->getSlug().
+
+00:01:57.216 --> 00:01:59.666 align:middle
+De todos modos, la generación del slug
+
+00:01:59.666 --> 00:02:02.696 align:middle
+no es lo que estamos probando aquí. Todo
+
+00:02:02.916 --> 00:02:09.076 align:middle
+lo demás se queda igual: solo para estar
+doblemente seguros, borra var/data_test.db. Luego
+
+00:02:09.616 --> 00:02:17.246 align:middle
+pásate a tu terminal y ejecuta el conjunto de pruebas:
+symfony php bin/phpunit Un error: «No se admite el arranque
+
+00:02:17.586 --> 00:02:21.286 align:middle
+del kernel antes de llamar a
+createClient() ». Es posible que te
+
+00:02:21.886 --> 00:02:23.566 align:middle
+salga esto si usas Foundry. createClient()
+
+00:02:23.946 --> 00:02:27.856 align:middle
+comprueba en esta prueba si el
+kernel ya se ha arrancado… y
+
+00:02:28.206 --> 00:02:32.206 align:middle
+aunque no se nota a simple vista, en segundo
+plano, createOne() arranca el kernel:
+
+00:02:32.786 --> 00:02:35.516 align:middle
+necesita Doctrine del contenedor
+para salvar la situación. La
+
+00:02:36.066 --> 00:02:40.046 align:middle
+solución es sencilla: mueve la llamada a
+createClient() por encima de createOne(): Ejecuta
+
+00:02:41.486 --> 00:02:45.066 align:middle
+de nuevo las pruebas: ¡Y
+todo en verde! Añadamos
+
+00:02:45.766 --> 00:02:49.416 align:middle
+una prueba rápida más: el caso en el
+que no se encuentra ninguna nave. Copia
+
+00:02:49.866 --> 00:02:52.366 align:middle
+todo el método de prueba y
+pégalo más abajo. Esta vez
+
+00:02:52.976 --> 00:02:58.666 align:middle
+no hace falta crear una nave, y la URL puede
+seguir siendo /ships/uss-espresso. En realidad,
+
+00:02:59.076 --> 00:03:01.696 align:middle
+podría ser cualquier cosa: la base de
+datos debería estar vacía. En lugar
+
+00:03:02.416 --> 00:03:09.716 align:middle
+de comprobar el contenido, escribe
+$this->assertResponseStatusCodeSame(404). A continuación,
+
+00:03:10.156 --> 00:03:13.626 align:middle
+cambia el nombre del método a
+testUnknownShipIs404(): Sabemos
+
+00:03:14.286 --> 00:03:17.466 align:middle
+que la prueba anterior sí
+crea una USS Espresso. Pero
+
+00:03:17.656 --> 00:03:22.186 align:middle
+gracias a #[ResetDatabase], la base de datos se
+restablece antes de que empiece esta prueba, así que
+
+00:03:22.246 --> 00:03:23.326 align:middle
+ese barco ya no está. Ejecuta
+
+00:03:23.996 --> 00:03:27.936 align:middle
+de nuevo el conjunto de pruebas: ¡Tres
+pruebas, todas superadas! Siguiente
+
+00:03:28.636 --> 00:03:31.356 align:middle
+paso: ¡vamos a probar la
+página de listado de barcos!
