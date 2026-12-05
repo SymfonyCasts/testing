@@ -1,5 +1,5 @@
 diff --git a/composer.json b/composer.json
-index f2ebbc0..3c23116 100644
+index 6962c0d..50f749f 100644
 --- a/composer.json
 +++ b/composer.json
 @@ -35,7 +35,8 @@
@@ -13,15 +13,15 @@ index f2ebbc0..3c23116 100644
      "config": {
          "allow-plugins": {
 diff --git a/composer.lock b/composer.lock
-index 3c6d79c..a1c76c1 100644
+index d6aadea..4a36e9f 100644
 --- a/composer.lock
 +++ b/composer.lock
 @@ -4,7 +4,7 @@
          "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
          "This file is @generated automatically"
      ],
--    "content-hash": "28369bd12a68e8e836bc67f54910807c",
-+    "content-hash": "05ea9c0c1b8664ba199f87943e043f27",
+-    "content-hash": "b2ed6b0f38280fbd5c4460e0fac4b99e",
++    "content-hash": "2f4a25eb9d0f55708d94d6b4fe5e5a05",
      "packages": [
          {
              "name": "doctrine/cache",

@@ -11,7 +11,7 @@ index ad6c0b1..903aa48 100644
 +# MAILER_DSN=null://null
 +###< symfony/mailer ###
 diff --git a/composer.json b/composer.json
-index 1ba30f1..d0440cb 100644
+index c688d83..ffcf869 100644
 --- a/composer.json
 +++ b/composer.json
 @@ -16,6 +16,7 @@
@@ -22,7 +22,7 @@ index 1ba30f1..d0440cb 100644
          "symfony/monolog-bundle": "^3.0",
          "symfony/runtime": "6.3.*",
          "symfony/security-csrf": "6.3.*",
-@@ -85,7 +86,8 @@
+@@ -90,7 +91,8 @@
      "extra": {
          "symfony": {
              "allow-contrib": false,
@@ -33,15 +33,15 @@ index 1ba30f1..d0440cb 100644
      }
  }
 diff --git a/composer.lock b/composer.lock
-index 541cea3..afed98e 100644
+index 314998a..d9ca765 100644
 --- a/composer.lock
 +++ b/composer.lock
 @@ -4,7 +4,7 @@
          "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
          "This file is @generated automatically"
      ],
--    "content-hash": "ca4f092d9f434e65df19a8d3d15ad4eb",
-+    "content-hash": "d9eb1b6a14de7aee8a777d64f9734a3c",
+-    "content-hash": "fd3125169d3d2c439e2c980d43924bdc",
++    "content-hash": "35671cc98fb92f3dab05d74dbc0e139b",
      "packages": [
          {
              "name": "doctrine/cache",

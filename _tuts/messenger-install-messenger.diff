@@ -14,7 +14,7 @@ index 93bb753..b4ce73b 100644
 +MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0
 +###< symfony/messenger ###
 diff --git a/composer.json b/composer.json
-index d3cb64d..f2ebbc0 100644
+index bda9539..6962c0d 100644
 --- a/composer.json
 +++ b/composer.json
 @@ -17,6 +17,7 @@
@@ -26,15 +26,15 @@ index d3cb64d..f2ebbc0 100644
          "symfony/runtime": "6.3.*",
          "symfony/security-csrf": "6.3.*",
 diff --git a/composer.lock b/composer.lock
-index b302bb0..3c6d79c 100644
+index 5db64fc..d6aadea 100644
 --- a/composer.lock
 +++ b/composer.lock
 @@ -4,7 +4,7 @@
          "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
          "This file is @generated automatically"
      ],
--    "content-hash": "0e1ebc05a3ea1cf762dac9f45a5eac4a",
-+    "content-hash": "28369bd12a68e8e836bc67f54910807c",
+-    "content-hash": "be091949aca349042dc396f1badbcdb4",
++    "content-hash": "b2ed6b0f38280fbd5c4460e0fac4b99e",
      "packages": [
          {
              "name": "doctrine/cache",
