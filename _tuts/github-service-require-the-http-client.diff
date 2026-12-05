@@ -1,5 +1,5 @@
 diff --git a/composer.json b/composer.json
-index 67b2227..7715a7a 100644
+index 3d6f80f..1751527 100644
 --- a/composer.json
 +++ b/composer.json
 @@ -12,6 +12,7 @@
@@ -11,15 +11,15 @@ index 67b2227..7715a7a 100644
          "symfony/twig-bundle": "6.1.*",
          "symfony/yaml": "6.1.*"
 diff --git a/composer.lock b/composer.lock
-index 401656f..2b9bb95 100644
+index 8b94a67..026059c 100644
 --- a/composer.lock
 +++ b/composer.lock
 @@ -4,7 +4,7 @@
          "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
          "This file is @generated automatically"
      ],
--    "content-hash": "b3178a67ca799f45a1ebc1821e858cea",
-+    "content-hash": "3e6dd9806a02dc80edafa123eb3d93d6",
+-    "content-hash": "bb423599e40240a7d5d7bf811037c513",
++    "content-hash": "9d093f04b9dd801ce3b8afb98dfe60b0",
      "packages": [
          {
              "name": "psr/cache",

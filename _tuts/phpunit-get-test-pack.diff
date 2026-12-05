@@ -54,7 +54,7 @@ index 0000000..f26f2c7
 +    require dirname(__DIR__).'/vendor/symfony/phpunit-bridge/bin/simple-phpunit.php';
 +}
 diff --git a/composer.json b/composer.json
-index bffc60e..67b2227 100644
+index 3a8ae74..3d6f80f 100644
 --- a/composer.json
 +++ b/composer.json
 @@ -16,6 +16,12 @@
@@ -71,15 +71,15 @@ index bffc60e..67b2227 100644
          "allow-plugins": {
              "composer/package-versions-deprecated": true,
 diff --git a/composer.lock b/composer.lock
-index e338200..401656f 100644
+index 17bc39c..8b94a67 100644
 --- a/composer.lock
 +++ b/composer.lock
 @@ -4,7 +4,7 @@
          "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
          "This file is @generated automatically"
      ],
--    "content-hash": "2c84af6556f9cc61be27a500492cb113",
-+    "content-hash": "b3178a67ca799f45a1ebc1821e858cea",
+-    "content-hash": "2ac5c96ee7f4851b3eecf70b8bf3e97e",
++    "content-hash": "bb423599e40240a7d5d7bf811037c513",
      "packages": [
          {
              "name": "psr/cache",
