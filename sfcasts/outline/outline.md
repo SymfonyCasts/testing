@@ -156,3 +156,137 @@
 - Run: both passing. Thanks to the reset, we *know* no ship from the previous test
   is still around
 - Tease: next, test the ships in dock listing with a few ships at once
+
+## Testing the Ships in Dock Listing
+
+- Open `/ships` in the browser. Show the count and cards, then point out that USS
+  Wanderlust is missing even though it's in the fixtures.
+- Open `src/Story/AppStory.php`: USS Wanderlust uses `departed()`. Then show
+  `ShipRepository::findInDock()` - it keeps only `ShipStatus::InDock`. That's the
+  behavior to test.
+- Return to the existing `tests/Feature/ShipTest.php`. Its `#[ResetDatabase]` already
+  applies to the new test. Add `testShipsInDock()` below the other methods. Create the
+  client first, then Ship A, Ship B, Ship C, and Ship D. Choose Ship C as the departed
+  one:
+
+```php
+public function testShipsInDock(): void
+{
+    $client = static::createClient();
+
+    ShipFactory::createOne(['name' => 'Ship A']);
+    ShipFactory::createOne(['name' => 'Ship B']);
+    ShipFactory::new()->departed()->create(['name' => 'Ship C']);
+    ShipFactory::createOne(['name' => 'Ship D']);
+
+    $client->request('GET', '/ships');
+
+    $this->assertResponseIsSuccessful();
+    $this->assertSelectorTextContains('h1', 'Ships in dock');
+}
+```
+
+- Run the test: it passes. Open `templates/ship/index.html.twig` to show the count
+  above the `ul` and each ship name in an `h2` inside an `li`.
+- Add assertions for the count and the three listed names. Ship C must be absent
+  because it departed:
+
+```php
+$this->assertSelectorTextContains('main', '3 ships currently in dock');
+$this->assertSelectorCount(3, 'main ul > li');
+$this->assertAnySelectorTextSame('main ul h2', 'Ship A');
+$this->assertAnySelectorTextSame('main ul h2', 'Ship B');
+$this->assertAnySelectorTextSame('main ul h2', 'Ship D');
+$this->assertSelectorTextNotContains('main', 'Ship C');
+```
+
+- Run the full suite. The test checks which ships appear, regardless of their order.
+- Before writing more feature tests that use the database, create
+  `tests/Feature/FeatureTestCase.php`. Put `#[ResetDatabase]` on this base class so
+  tests extending it get a fresh database:
+
+```php
+<?php
+
+namespace App\Tests\Feature;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
+
+#[ResetDatabase]
+abstract class FeatureTestCase extends WebTestCase
+{
+}
+```
+
+- Change `ShipTest` to extend `FeatureTestCase`, and remove its `#[ResetDatabase]`
+  attribute and the `WebTestCase` and `ResetDatabase` imports. Run the suite again
+  to show its database-backed tests still pass.
+- Tease: next, fill out and submit the booking form
+
+## Submitting Forms with the BrowserKit Client
+
+- Open `/book-repair` in the browser. Pick USS Espresso, enter an email and a repair
+  description, choose Low priority, and submit. Show the ship page we land on. Now
+  automate that form submission in a feature test.
+- Create `tests/Feature/BookRepairTest.php`, extending `FeatureTestCase` from the
+  previous chapter. Import `ShipFactory`, `RepairTicketFactory`, and
+  `TicketPriority`. Start `testBooksRepair()` by creating the client before the ship,
+  then request the form page:
+
+```php
+class BookRepairTest extends FeatureTestCase
+{
+    public function testBooksRepair(): void
+    {
+        $client = static::createClient();
+        $ship = ShipFactory::createOne(['name' => 'Ship A']);
+
+        $client->request('GET', '/book-repair');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', 'Book a repair');
+    }
+}
+```
+
+- Run the test. Inspect the rendered form's `name` attributes: the fields belong to
+  `book_repair`. Group the values under that form name so the inner keys are just
+  `ship`, `reporterEmail`, `priority`, and `description`. The ship select needs its
+  database ID, and the Low priority radio choice uses the value `low`:
+
+```php
+$client->submitForm('Book repair', [
+    'book_repair' => [
+        'ship' => (string) $ship->getId(),
+        'reporterEmail' => 'captain@shipshape.space',
+        'priority' => 'low',
+        'description' => 'The warp core hums in B-flat.',
+    ],
+]);
+```
+
+- Assert that the POST redirects to the ship, then follow it and check the rendered
+  success flash. Match the message without hardcoding the generated ticket number:
+
+```php
+$this->assertResponseRedirects('/ships/'.$ship->getSlug());
+$client->followRedirect();
+$this->assertSelectorTextContains('main', 'filed for Ship A. Our engineers are on it!');
+```
+
+- Add checks that the POST created one ticket with the submitted values:
+
+```php
+RepairTicketFactory::assert()->count(1);
+$ticket = RepairTicketFactory::first();
+$this->assertSame($ship, $ticket->getShip());
+$this->assertSame('captain@shipshape.space', $ticket->getReporterEmail());
+$this->assertSame('The warp core hums in B-flat.', $ticket->getDescription());
+$this->assertSame(TicketPriority::Low, $ticket->getPriority());
+```
+
+- Run the suite. Point out that `submitForm()` handles the button and submit step,
+  while the form name, ship ID, and priority value still come from the HTML.
+- Tease: next, rewrite this test with `zenstruck/browser` so it reads like the steps
+  we took in the browser

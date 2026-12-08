@@ -38,13 +38,14 @@ Symfony 7.4, PHP 8.4, SQLite, Tailwind, and Foundry for fixtures. No testing too
 
 ## 5. Ships in dock listing
 
-- Create a few ships, check they're listed, newest first
+- Create a few ships and check they're listed
 - Departed ships don't show up
+- Move the database reset attribute into a shared `FeatureTestCase`
 
 ## 6. Book a repair with the built-in client
 
 - Fill out and submit the booking form
-- Show how clunky it is
+- Check the saved ticket and success flash after the redirect
 
 ## 7. zenstruck/browser
 
@@ -54,7 +55,7 @@ Symfony 7.4, PHP 8.4, SQLite, Tailwind, and Foundry for fixtures. No testing too
 ## 8. Validation errors & redirects
 
 - Submit a bad booking: see the errors, nothing saved
-- Submit a good one: redirected to the ship, success message shown
+- Check the bad booking stays on the form without a success flash
 
 ## 9. Debugging failing tests
 
