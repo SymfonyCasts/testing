@@ -1,0 +1,40 @@
+diff --git a/tests/Feature/BookRepairTest.php b/tests/Feature/BookRepairTest.php
+index b8f3828..13c8938 100644
+--- a/tests/Feature/BookRepairTest.php
++++ b/tests/Feature/BookRepairTest.php
+@@ -2,6 +2,7 @@
+ 
+ namespace App\Tests\Feature;
+ 
++use App\Enum\TicketPriority;
+ use App\Factory\RepairTicketFactory;
+ use App\Factory\ShipFactory;
+ 
+@@ -19,5 +20,27 @@ class BookRepairTest extends FeatureTestCase
+ 
+         $this->assertResponseIsSuccessful();
+         $this->assertSelectorTextContains('h1', 'Book a repair');
++
++        $client->submitForm('Book repair', [
++            'book_repair' => [
++                'ship' => (string) $ship->getId(),
++                'reporterEmail' => 'captain@shipshape.space',
++                'priority' => 'low',
++                'description' => 'The warp core hums in B-flat',
++            ],
++        ]);
++
++        $this->assertResponseRedirects('/ships/'.$ship->getSlug());
++        $client->followRedirect();
++        $this->assertSelectorTextContains('main', 'filed for Ship A. Our engineers are on it!');
++
++        RepairTicketFactory::assert()->count(1);
++
++        $ticket = RepairTicketFactory::first();
++
++        $this->assertSame($ship->getId(), $ticket->getShip()->getId());
++        $this->assertSame('captain@shipshape.space', $ticket->getReporterEmail());
++        $this->assertSame('The warp core hums in B-flat', $ticket->getDescription());
++        $this->assertSame(TicketPriority::Low, $ticket->getPriority());
+     }
+ }

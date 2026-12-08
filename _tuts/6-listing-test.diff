@@ -1,0 +1,60 @@
+diff --git a/tests/Feature/FeatureTestCase.php b/tests/Feature/FeatureTestCase.php
+new file mode 100644
+index 0000000..d833f9f
+--- /dev/null
++++ b/tests/Feature/FeatureTestCase.php
+@@ -0,0 +1,11 @@
++<?php
++
++namespace App\Tests\Feature;
++
++use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
++use Zenstruck\Foundry\Attribute\ResetDatabase;
++
++#[ResetDatabase]
++abstract class FeatureTestCase extends WebTestCase
++{
++}
+diff --git a/tests/Feature/ShipTest.php b/tests/Feature/ShipTest.php
+index 7513660..ce30c94 100644
+--- a/tests/Feature/ShipTest.php
++++ b/tests/Feature/ShipTest.php
+@@ -3,11 +3,8 @@
+ namespace App\Tests\Feature;
+ 
+ use App\Factory\ShipFactory;
+-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+-use Zenstruck\Foundry\Attribute\ResetDatabase;
+ 
+-#[ResetDatabase]
+-class ShipTest extends WebTestCase
++class ShipTest extends FeatureTestCase
+ {
+     public function testShipShow(): void
+     {
+@@ -32,4 +29,25 @@ class ShipTest extends WebTestCase
+ 
+         $this->assertResponseStatusCodeSame(404);
+     }
++
++    public function testShipsInDock(): void
++    {
++        $client = static::createClient();
++
++        ShipFactory::createOne(['name' => 'Ship A']);
++        ShipFactory::createOne(['name' => 'Ship B']);
++        ShipFactory::new()->departed()->create(['name' => 'Ship C']);
++        ShipFactory::createOne(['name' => 'Ship D']);
++
++        $client->request('GET', '/ships');
++
++        $this->assertResponseIsSuccessful();
++        $this->assertSelectorTextContains('h1', 'Ships in dock');
++        $this->assertAnySelectorTextContains('main', '3 ships currently in dock');
++        $this->assertSelectorCount(3, 'main ul > li');
++        $this->assertAnySelectorTextContains('main ul h2', 'Ship A');
++        $this->assertAnySelectorTextContains('main ul h2', 'Ship B');
++        $this->assertAnySelectorTextContains('main ul h2', 'Ship D');
++        $this->assertAnySelectorTextNotContains('main', 'Ship C');
++    }
+ }

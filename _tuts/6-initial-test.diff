@@ -1,0 +1,29 @@
+diff --git a/tests/Feature/BookRepairTest.php b/tests/Feature/BookRepairTest.php
+new file mode 100644
+index 0000000..b8f3828
+--- /dev/null
++++ b/tests/Feature/BookRepairTest.php
+@@ -0,0 +1,23 @@
++<?php
++
++namespace App\Tests\Feature;
++
++use App\Factory\RepairTicketFactory;
++use App\Factory\ShipFactory;
++
++class BookRepairTest extends FeatureTestCase
++{
++    public function testBooksRepair(): void
++    {
++        $client = static::createClient();
++
++        RepairTicketFactory::assert()->empty();
++
++        $ship = ShipFactory::createOne(['name' => 'Ship A']);
++
++        $client->request('GET', '/book-repair');
++
++        $this->assertResponseIsSuccessful();
++        $this->assertSelectorTextContains('h1', 'Book a repair');
++    }
++}
