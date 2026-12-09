@@ -1,3 +1,101 @@
 # Testing a Listing Page
 
-Coming soon!
+Now let's test our ships listing page: "Ships in dock". In our dev environment, there
+are eight starships in dock. But open `src/Story/AppStory.php`: we're actually
+creating *more* than eight ships here. Some of them use `departed()`, a state on
+`ShipFactory` that... departs the ship. A departed ship isn't listed on this page, so
+our test has to account for that.
+
+## Creating Ships A, B, C & D
+
+Instead of a new test class, build this right into our existing `ShipTest`. Add a new
+method: `public function testShipsInDock()`. First, create the client with
+`$client = static::createClient()`.
+
+Now, create four starships. Call `ShipFactory::createOne()`, and all we need for this
+one is the name: `'name' => 'Ship A'`. When I'm testing a listing, I like naming
+things A, B, C... It makes it really clear what's supposed to show up on the page.
+Duplicate this three times for Ship B, Ship C and Ship D.
+
+Let's make Ship C departed: one right in the middle. For this one, we need to set
+that state on the factory. Change `createOne()` to `new()` to get the factory itself,
+then call `->departed()` on it, and finally `->create()`:
+
+
+
+So we have four ships, and one of them has departed. Our test should see Ship A, B and
+D... but *not* Ship C.
+
+## Asserting on the Page
+
+Copy the `$client->request()` line from above and paste it down here. We don't need to
+set it to a `$crawler` since we're not actually using a crawler. Make
+this a `GET` request to `/ships`.
+
+What should we check? Back on the page, the `h1` says "Ships in dock", and there's a
+little subheader below it that tells you how many ships are in dock. That's a good
+thing to test too.
+
+First, make sure the response was successful: `$this->assertResponseIsSuccessful()`.
+Then, `$this->assertSelectorTextContains()` with `h1` and "Ships in dock".
+
+For the subheader, write `$this->assertAnySelectorTextContains()`. I know this whole
+thing is inside a `main` tag, and that's a great generic selector when you just want
+to know if some text exists on the page: use the wrapper element. You could even use
+`body`. It should contain "3 ships currently in dock":
+
+
+
+Before going any further, make sure this passes. Run the whole test suite:
+
+```terminal
+symfony php bin/phpunit
+```
+
+Cool: it passes!
+
+## Checking the Ship Names
+
+Next, let's assert that we see the right ship names. To find out how they're listed,
+right-click on one and choose "Inspect". The name is in an `h2` tag, inside a list
+item, in an unordered list, inside `main`. We can use that to drill down in our
+selector.
+
+Write `$this->assertAnySelectorTextContains()` with `main ul h2`. That should be good enough.
+It should contain "Ship A". Duplicate this for Ship B, then again
+for... remember, we shouldn't see Ship C, so this one is Ship D.
+
+To make sure we *can't* see Ship C, use `assertAnySelectorTextNotContains()`: pass
+`main` and "Ship C":
+
+
+
+Jump back to the terminal and rerun the tests:
+
+```terminal-silent
+symfony php bin/phpunit
+```
+
+That passed! And we can double-check it's actually running the new assertions: before,
+we had 16 assertions, and now we have 24.
+
+## A Base `FeatureTestCase`
+
+Before we go any further, I don't want to add `#[ResetDatabase]` to *every* test class.
+A best practice is to create a base class for all your feature tests. In the `Feature/`
+directory, create a new PHP class called `FeatureTestCase`. Make it `abstract`, have it
+extend `WebTestCase`, and add the `#[ResetDatabase]` attribute above it:
+
+
+
+Now, in `ShipTest`, extend `FeatureTestCase` instead. Remove `#[ResetDatabase]`, since
+that's inherited from the parent class, and remove those two imports:
+
+
+
+Our `HomepageTest` doesn't use the database, but it's fine for it to extend
+`FeatureTestCase` too. Do that, and remove the `WebTestCase` import:
+
+
+
+Next up: a test that interacts with the page by submitting a form!
