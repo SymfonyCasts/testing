@@ -38,3 +38,18 @@ index b8f3828..13c8938 100644
 +        $this->assertSame(TicketPriority::Low, $ticket->getPriority());
      }
  }
+diff --git a/tests/Feature/HomepageTest.php b/tests/Feature/HomepageTest.php
+index eca82b5..ecff079 100644
+--- a/tests/Feature/HomepageTest.php
++++ b/tests/Feature/HomepageTest.php
+@@ -2,9 +2,7 @@
+ 
+ namespace App\Tests\Feature;
+ 
+-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+-
+-class HomepageTest extends WebTestCase
++class HomepageTest extends FeatureTestCase
+ {
+     public function testHomepageLoads(): void
+     {
