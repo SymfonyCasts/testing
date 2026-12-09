@@ -21,7 +21,7 @@ Let's make Ship C departed: one right in the middle. For this one, we need to se
 that state on the factory. Change `createOne()` to `new()` to get the factory itself,
 then call `->departed()` on it, and finally `->create()`:
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-listing-test", "file": "tests/Feature/ShipTest.php", "lines": "7-8,33-40,52-53"}) ]]]
 
 So we have four ships, and one of them has departed. Our test should see Ship A, B and
 D... but *not* Ship C.
@@ -44,7 +44,7 @@ thing is inside a `main` tag, and that's a great generic selector when you just 
 to know if some text exists on the page: use the wrapper element. You could even use
 `body`. It should contain "3 ships currently in dock":
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-listing-test", "file": "tests/Feature/ShipTest.php", "lines": "7-8,33-34,41-46,52-53"}) ]]]
 
 Before going any further, make sure this passes. Run the whole test suite:
 
@@ -68,7 +68,7 @@ for... remember, we shouldn't see Ship C, so this one is Ship D.
 To make sure we *can't* see Ship C, use `assertAnySelectorTextNotContains()`: pass
 `main` and "Ship C":
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-listing-test", "file": "tests/Feature/ShipTest.php", "lines": "7-8,33-34,48-53"}) ]]]
 
 Jump back to the terminal and rerun the tests:
 
@@ -86,16 +86,16 @@ A best practice is to create a base class for all your feature tests. In the `Fe
 directory, create a new PHP class called `FeatureTestCase`. Make it `abstract`, have it
 extend `WebTestCase`, and add the `#[ResetDatabase]` attribute above it:
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-listing-test", "file": "tests/Feature/FeatureTestCase.php", "lines": "1-11"}) ]]]
 
 Now, in `ShipTest`, extend `FeatureTestCase` instead. Remove `#[ResetDatabase]`, since
 that's inherited from the parent class, and remove those two imports:
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-listing-test", "file": "tests/Feature/ShipTest.php", "lines": "7-8,53"}) ]]]
 
 Our `HomepageTest` doesn't use the database, but it's fine for it to extend
 `FeatureTestCase` too. Do that, and remove the `WebTestCase` import:
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-extend-test", "file": "tests/Feature/HomepageTest.php", "lines": "5-6,16"}) ]]]
 
 Next up: a test that interacts with the page by submitting a form!

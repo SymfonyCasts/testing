@@ -29,7 +29,7 @@ Add some quick sanity checks: `$this->assertResponseIsSuccessful()`. Back in the
 browser, hit "Book a repair": the `h1` says "Book a repair". So,
 `$this->assertSelectorTextContains()` with `h1` and "Book a repair":
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-initial-test", "file": "tests/Feature/BookRepairTest.php", "lines": "1-23"}) ]]]
 
 There's more to do in this test, but let's run it now to get some quick feedback:
 
@@ -58,7 +58,7 @@ are radio buttons, all named `book_repair[priority]`, and each one has a `value`
 `priority` to `low`. The last field is the description textarea: set `description` to
 "The warp core hums in B-flat":
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-extend-test", "file": "tests/Feature/BookRepairTest.php", "lines": "9-12,23-31,45-46"}) ]]]
 
 ## Redirects & the Flash Message
 
@@ -75,7 +75,7 @@ text exists. The flash also has the ticket number, but I'll keep it super simple
 check the end of the message: "filed for Ship A. Our engineers are on it!". That makes
 sure the ship is included:
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-extend-test", "file": "tests/Feature/BookRepairTest.php", "lines": "9-12,32-35,45-46"}) ]]]
 
 A reminder: you don't have to test *everything* on the page. Do what makes sense for
 you.
@@ -112,7 +112,7 @@ Now write `$this->assertSame()` with our ship from above, `$ship->getId()`, and
 `$ticket->getDescription()`. The last one is the priority: `$this->assertSame()` with
 `TicketPriority::Low` and `$ticket->getPriority()`:
 
-
+[[[ code_block({"sha": "1aadf8b8e8b12dace70110ef14e7ad7e208948c9", "step": "6-extend-test", "file": "tests/Feature/BookRepairTest.php", "lines": "5,9-12,36-46"}) ]]]
 
 This makes sure everything we filled in on the form ended up on the new ticket in the
 database. Run the tests again:
