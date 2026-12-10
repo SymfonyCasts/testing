@@ -1,0 +1,215 @@
+WEBVTT
+
+00:00:01.076 --> 00:00:04.326 align:middle
+Ahora probemos nuestra página de
+lista de naves: «Naves atracadas».
+
+00:00:04.926 --> 00:00:07.846 align:middle
+En nuestro entorno de desarrollo,
+hay ocho naves espaciales atracadas.
+
+00:00:08.326 --> 00:00:14.076 align:middle
+Pero abre src/Story/AppStory.php: en realidad,
+aquí estamos creando más de ocho naves.
+
+00:00:16.966 --> 00:00:20.616 align:middle
+Algunas de ellas usan departed(),
+un estado en ShipFactory que...
+
+00:00:20.786 --> 00:00:21.726 align:middle
+hace que la nave zarpe.
+
+00:00:22.146 --> 00:00:26.416 align:middle
+Una nave que ha salido no aparece en esta página,
+así que nuestra prueba tiene que tenerlo en cuenta.
+
+00:00:26.416 --> 00:00:31.936 align:middle
+En lugar de crear una nueva clase de prueba, vamos a
+integrarlo directamente en nuestro ShipTest ya existente.
+
+00:00:31.936 --> 00:00:36.576 align:middle
+Añade un nuevo método: public
+function testShipsInDock().
+
+00:00:36.576 --> 00:00:42.046 align:middle
+Primero, crea el cliente con
+$client = static::createClient().
+
+00:00:42.706 --> 00:00:44.406 align:middle
+Ahora, crea cuatro naves espaciales.
+
+00:00:44.726 --> 00:00:51.136 align:middle
+Llama a ` ShipFactory::createOne()`, y lo único que
+necesitamos para esta es el nombre: ` 'name' => 'Ship A'`.
+
+00:00:51.136 --> 00:00:55.266 align:middle
+Cuando pruebo una lista, me gusta
+nombrar las cosas A, B, C...
+
+00:00:55.456 --> 00:00:58.446 align:middle
+Así queda muy claro lo que se supone
+que debe aparecer en la página.
+
+00:00:58.886 --> 00:01:01.226 align:middle
+Duplica esto tres veces para la nave B,
+
+00:01:01.486 --> 00:01:06.826 align:middle
+la nave C y la nave D. Hagamos que la nave C
+haya zarpado: la que está justo en el medio.
+
+00:01:06.826 --> 00:01:10.226 align:middle
+Para esta, tenemos que establecer
+ese estado en la fábrica.
+
+00:01:10.726 --> 00:01:16.876 align:middle
+Cambia createOne() por new() para acceder a la propia
+fábrica, luego llama a ->departed() en ella,
+
+00:01:16.876 --> 00:01:21.666 align:middle
+y, por último, ->create(): Así que tenemos
+cuatro barcos, y uno de ellos ha zarpado.
+
+00:01:21.976 --> 00:01:24.866 align:middle
+Nuestra prueba debería
+ver los barcos A, B y D...
+
+00:01:25.076 --> 00:01:30.836 align:middle
+pero no el barco C. Copia la línea
+$client->request() de arriba y pégala aquí abajo.
+
+00:01:31.956 --> 00:01:35.446 align:middle
+No hace falta que lo pongas en $crawler, ya que
+en realidad no estamos usando un rastreador.
+
+00:01:36.026 --> 00:01:39.286 align:middle
+Convierte esto en una petición GET a /ships.
+
+00:01:39.286 --> 00:01:40.006 align:middle
+¿Qué deberíamos comprobar?
+
+00:01:40.456 --> 00:01:45.356 align:middle
+Volviendo a la página, el h1 dice «Barcos
+atracados», y hay un pequeño subtítulo debajo
+
+00:01:45.356 --> 00:01:47.306 align:middle
+que te indica cuántos barcos hay atracados.
+
+00:01:47.636 --> 00:01:48.976 align:middle
+Eso también es algo que conviene comprobar.
+
+00:01:48.976 --> 00:01:55.436 align:middle
+Primero, asegúrate de que la respuesta se ha realizado
+correctamente: $this->assertResponseIsSuccessful().
+
+00:01:56.016 --> 00:02:02.316 align:middle
+Después, haz un $this->assertSelectorTextContains()
+con h1 y «Ships in dock».
+
+00:02:02.366 --> 00:02:07.886 align:middle
+Para el subtítulo, escribe
+$this->assertAnySelectorTextContains().
+
+00:02:08.356 --> 00:02:12.696 align:middle
+Sé que todo esto está dentro de una etiqueta
+` main `, y ese es un selector genérico genial
+
+00:02:12.846 --> 00:02:16.976 align:middle
+cuando solo quieres saber si hay algún texto
+en la página: usa el elemento contenedor.
+
+00:02:17.556 --> 00:02:18.766 align:middle
+Incluso podrías usar ` body`.
+
+00:02:19.016 --> 00:02:25.826 align:middle
+Debería contener «3 barcos actualmente atracados»: antes
+de seguir adelante, asegúrate de que esto pasa la prueba.
+
+00:02:25.966 --> 00:02:33.086 align:middle
+Ejecuta todo el conjunto de pruebas: symfony
+php bin/phpunit ¡Genial! ¡Ha pasado!
+
+00:02:33.686 --> 00:02:36.376 align:middle
+Ahora, comprobemos que aparecen los
+nombres correctos de los barcos.
+
+00:02:36.926 --> 00:02:40.686 align:middle
+Para ver cómo están ordenados, haz clic con el botón
+derecho en uno de ellos y selecciona «Inspeccionar».
+
+00:02:41.546 --> 00:02:47.936 align:middle
+El nombre está en una etiqueta ` h2 `, dentro de un elemento
+de lista, en una lista desordenada, dentro de ` main`.
+
+00:02:48.256 --> 00:02:50.476 align:middle
+Podemos usar eso para refinar nuestro selector.
+
+00:02:51.726 --> 00:02:57.296 align:middle
+Escribe ` $this->assertAnySelectorTextContains()
+` con ` main ul h2`.
+
+00:02:57.296 --> 00:02:59.846 align:middle
+Con eso debería bastar.
+
+00:02:59.846 --> 00:03:02.236 align:middle
+Debería contener «Barco A».
+
+00:03:02.236 --> 00:03:05.166 align:middle
+Duplica esto para «Ship
+B» y luego otra vez para...
+
+00:03:05.346 --> 00:03:12.026 align:middle
+recuerda, no deberíamos ver «Ship C», así que este
+es «Ship D». Para asegurarnos de que no vemos «Ship C
+
+00:03:12.306 --> 00:03:19.296 align:middle
+», usa assertAnySelectorTextNotContains():
+pasa main y «Ship C»: Vuelve a la terminal
+
+00:03:19.296 --> 00:03:21.946 align:middle
+y vuelve a ejecutar las pruebas: ¡Ha pasado!
+
+00:03:21.946 --> 00:03:25.616 align:middle
+Y podemos comprobar que realmente se están
+ejecutando las nuevas aserciones: antes,
+
+00:03:25.676 --> 00:03:28.476 align:middle
+teníamos 16 aserciones, y ahora tenemos 24.
+
+00:03:29.256 --> 00:03:33.796 align:middle
+Antes de seguir adelante, no quiero añadir
+#[ResetDatabase] a cada clase de prueba.
+
+00:03:34.116 --> 00:03:38.546 align:middle
+Una buena práctica es crear una clase base
+para todas tus pruebas de características.
+
+00:03:38.546 --> 00:03:42.986 align:middle
+En el directorio Feature/, crea una
+nueva clase PHP llamada FeatureTestCase.
+
+00:03:45.316 --> 00:03:52.106 align:middle
+Ponla como abstract, haz que herede de WebTestCase
+y añade el atributo #[ResetDatabase] encima:
+
+00:03:52.726 --> 00:03:56.676 align:middle
+Ahora, en ShipTest, haz que herede
+de FeatureTestCase en su lugar.
+
+00:03:57.886 --> 00:04:01.586 align:middle
+Elimina #[ResetDatabase], ya
+que se hereda de la clase padre,
+
+00:04:01.786 --> 00:04:06.186 align:middle
+y elimina esas dos importaciones: nuestro
+HomepageTest no usa la base de datos,
+
+00:04:06.456 --> 00:04:08.906 align:middle
+pero no pasa nada si también
+hereda de FeatureTestCase.
+
+00:04:09.416 --> 00:04:14.466 align:middle
+Hazlo y elimina la importación WebTestCase:
+¡Lo siguiente: una prueba que interactúe
+
+00:04:14.466 --> 00:04:16.296 align:middle
+con la página enviando un formulario!
