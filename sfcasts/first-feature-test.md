@@ -1,3 +1,33 @@
+---
+challenges:
+    - key: webtestcase-no-browser
+      question: |
+          Your new `HomepageTest` extends `WebTestCase` and makes a request to `/`. What
+          actually handles that request?
+      answers:
+          - "Your app's kernel, booted right in memory: no browser or web server involved"
+          - A headless Chrome browser running in the background
+          - The Symfony CLI web server started with `symfony serve`
+          - A mock of your controller created by PHPUnit
+      explanation: |
+          `WebTestCase` boots your app's kernel in the same PHP process and hands the
+          request straight to it. Nothing has to launch Chrome or a server, which is what
+          keeps these tests so fast!
+    - key: feature-test-naming
+      question: |
+          You're about to test that a visitor can fill out and submit the "Book a repair"
+          form. Following this course's conventions, where does that test live?
+      answers:
+          - "`tests/Feature/BookRepairTest.php`"
+          - "`tests/Unit/Controller/BookRepairControllerTest.php`"
+          - "`tests/Integration/Controller/BookRepairControllerTest.php`"
+          - "`tests/BookRepairTest.php`, right where `make:test` puts it"
+      explanation: |
+          Feature tests go in `tests/Feature/` and are named after the feature they test, not
+          the controller behind it. Mirroring the `src/` namespaces is how unit and
+          integration tests are organized.
+---
+
 # Writing Your First Feature Test with WebTestCase
 
 Before we write our first test, let's review the three types of tests that are pretty

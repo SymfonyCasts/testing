@@ -1,3 +1,33 @@
+---
+challenges:
+    - key: separate-test-database
+      question: |
+          The ship page works perfectly in your browser, but its test fails with a
+          database error: the database or the `ship` table doesn't exist. Why?
+      answers:
+          - The test environment uses its own separate database, which hasn't been set up yet
+          - Doctrine is disabled in the test environment
+          - The test needs to start the web server with `symfony serve` first
+          - The ship's slug changes every time the test runs
+      explanation: |
+          Symfony points the `test` environment at a separate database, so your tests never
+          clobber your dev data. The catch: that database starts out missing or empty, with
+          no tables and no data, until you set it up.
+    - key: fixtures-in-tests-brittle
+      question: |
+          After loading your dev fixtures into the test database, the ship page test
+          passes. Why isn't this a great long-term setup?
+      answers:
+          - The test relies on data it doesn't create, so changing the fixtures, or another test changing the data, can break it
+          - Loading fixtures makes every test run several minutes slower
+          - Fixtures can only be loaded into the `dev` environment
+          - "`WebTestCase` ignores any data that was loaded before the test started"
+      explanation: |
+          The test only passes because of data defined somewhere else. Someone has to
+          remember to load it, edits to the fixtures can break unrelated tests, and one test
+          deleting a ship can break the next. Each test should create the data it needs.
+---
+
 # Testing Pages that Need the Database
 
 Let's add a feature test that uses the database. Our first target is a ship's page.

@@ -1,3 +1,33 @@
+---
+challenges:
+    - key: submit-form-nested-array
+      question: |
+          Inspecting the email field shows `name="book_repair[reporterEmail]"`. How do you
+          pass this field's value to `$client->submitForm()`?
+      answers:
+          - "As a nested array: `['book_repair' => ['reporterEmail' => '...']]`"
+          - "As a flat key: `['reporterEmail' => '...']`, since the form name is added automatically"
+          - "Using the field's label: `['Your email' => '...']`"
+          - "Using the field's CSS id: `['#book_repair_reporterEmail' => '...']`"
+      explanation: |
+          Symfony names fields like an array in HTML: the form name, then the field name in
+          brackets. Mirroring that with a nested array, form name on the outside and field
+          names inside, fills in exactly the right fields.
+    - key: follow-redirect-after-submit
+      question: |
+          Right after `$client->submitForm()`, you assert the success flash message is on the
+          page... and it fails, even though the `RepairTicket` was created. What's missing?
+      answers:
+          - "`$client->followRedirect()`: the test client stops at the redirect instead of following it"
+          - "`$client->request('GET', '/')` to reload the page from scratch"
+          - A short `sleep()` so the flash message has time to be saved
+          - "`#[ResetDatabase]` on the test class, so the flash message gets saved"
+      explanation: |
+          By default, Symfony's test client doesn't follow redirects, so after submitting
+          you're still looking at the redirect response. Assert the redirect, call
+          `followRedirect()`, and then you're on the page that shows the flash message.
+---
+
 # Submitting Forms with the BrowserKit Client
 
 Let's create a test that fills out the "Book a repair" form, then confirms a ticket was

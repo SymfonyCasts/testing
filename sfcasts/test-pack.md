@@ -1,3 +1,20 @@
+---
+challenges:
+    - key: support-bug-feature-test
+      question: |
+          A customer emails: "I went to the booking page, filled in the form, clicked
+          submit and got an error." What's a great first step before touching any code?
+      answers:
+          - Write a feature test that follows those exact steps, and watch it fail
+          - Add `dump()` calls to the controller until you spot the problem
+          - Ask the customer to try again in a different browser
+          - Write a unit test that mocks the form and the controller
+      explanation: |
+          The customer already gave you the steps to recreate the problem. A feature test
+          that follows them fails now, proves the bug is fixed when it passes, and keeps it
+          from coming back!
+---
+
 # Touring the App & Installing the Testing Pack
 
 Hey friends! Welcome to our end-to-end app testing course for Symfony! End-to-end tests -

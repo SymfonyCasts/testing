@@ -1,3 +1,33 @@
+---
+challenges:
+    - key: departed-ship-in-listing
+      question: |
+          The listing test creates four ships and departs Ship C. Why bother creating a ship
+          that shouldn't show up at all?
+      answers:
+          - To prove the page *hides* departed ships, not just that it lists ships
+          - Foundry needs at least four ships to fill the listing page
+          - A departed ship is required for the "3 ships currently in dock" text to appear
+          - To slow the test down so the page has time to render
+      explanation: |
+          A listing test is only half done if it checks what shows up. Adding something that
+          *shouldn't* appear, then asserting it's not there, proves the page filters
+          correctly.
+    - key: feature-test-case-base-class
+      question: |
+          Why create an abstract `FeatureTestCase` with `#[ResetDatabase]` on it, and have
+          every feature test extend it?
+      answers:
+          - Every feature test gets a fresh database without remembering to add the attribute to each class
+          - PHPUnit only runs test classes that extend an abstract class
+          - "`#[ResetDatabase]` doesn't work on classes that extend `WebTestCase` directly"
+          - It makes all the feature tests share a single kernel, so they run faster
+      explanation: |
+          Attributes on a parent class are inherited, so one `#[ResetDatabase]` covers every
+          feature test. New test classes just extend `FeatureTestCase` and the reset is
+          already in place.
+---
+
 # Testing a Listing Page
 
 Now let's test our ships listing page: "Ships in dock". In our dev environment, there

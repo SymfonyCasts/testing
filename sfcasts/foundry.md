@@ -1,3 +1,33 @@
+---
+challenges:
+    - key: create-client-before-factory
+      question: |
+          A test calls `ShipFactory::createOne()` and *then* `static::createClient()`. It fails
+          with "Booting the kernel before calling createClient() is not supported". What's
+          going on?
+      answers:
+          - "`createOne()` boots the kernel to save the ship, so `createClient()` has to come first"
+          - Foundry factories can't be used in tests that extend `WebTestCase`
+          - The `#[ResetDatabase]` attribute is missing from the test class
+          - "`createClient()` can only be called once per test class"
+      explanation: |
+          Saving the ship needs Doctrine from the container, so Foundry quietly boots the
+          kernel. `createClient()` wants to boot it itself, so the simple fix is to create the
+          client first, then your data.
+    - key: reset-database-between-tests
+      question: |
+          `testShipShow()` creates USS Espresso. Right after it, `testUnknownShipIs404()`
+          requests `/ships/uss-espresso` and expects a 404. Why does it reliably pass?
+      answers:
+          - "`#[ResetDatabase]` resets the database before each test, so USS Espresso is gone"
+          - PHPUnit runs every test method in a random order
+          - Foundry deletes every object a factory created as soon as the test method ends
+          - The slug gets a random suffix in the test environment
+      explanation: |
+          With `#[ResetDatabase]`, each test starts from a clean database. Nothing one test
+          creates can leak into the next, so every test only sees the data it set up itself.
+---
+
 # Database Resets & Test Data with Foundry
 
 We have a test for the ship page, but we need a way to reset the database and create
