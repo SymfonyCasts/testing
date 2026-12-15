@@ -290,3 +290,122 @@ $this->assertSame(TicketPriority::Low, $ticket->getPriority());
   while the form name, ship ID, and priority value still come from the HTML.
 - Tease: next, rewrite this test with `zenstruck/browser` so it reads like the steps
   we took in the browser
+
+## Writing Fluent Tests with zenstruck/browser
+
+- Show `BookRepairTest` again: the nested `book_repair` array, the ship ID, the
+  priority value... all copied out of the HTML. zenstruck/browser lets the test fill in
+  the form like a user: by labels.
+- Install it: `symfony composer require --dev zenstruck/browser`
+- Add the `HasBrowser` trait to `FeatureTestCase`. Every feature test now has
+  `$this->browser()`:
+
+```php
+use Zenstruck\Browser\Test\HasBrowser;
+
+#[ResetDatabase]
+abstract class FeatureTestCase extends WebTestCase
+{
+    use HasBrowser;
+}
+```
+
+- Refactor `HomepageTest` first. One fluent chain, no `$client` or `$crawler`:
+
+```php
+public function testHomepageLoads(): void
+{
+    $this->browser()
+        ->visit('/')
+        ->assertSuccessful()
+        ->assertSeeIn('title', 'Starship repair')
+        ->assertSeeIn('nav', 'Book a repair')
+    ;
+}
+```
+
+- Run the suite: green.
+- Refactor `ShipTest::testShipShow()`. Create the ship first: `browser()` doesn't care
+  that the kernel is already booted, so the "create the client first" rule is gone.
+  `assertSee()` checks the whole page, so it replaces `assertAnySelectorTextContains()`:
+
+```php
+$ship = ShipFactory::createOne([
+    'name' => 'USS Espresso',
+    'model' => 'Latte-class',
+]);
+
+$this->browser()
+    ->visit('/ships/'.$ship->getSlug())
+    ->assertSuccessful()
+    ->assertSeeIn('h1', 'USS Espresso')
+    ->assertSee('Latte-class')
+;
+```
+
+- `testUnknownShipIs404()`:
+
+```php
+$this->browser()
+    ->visit('/ships/uss-espresso')
+    ->assertStatus(404)
+;
+```
+
+- `testShipsInDock()`: the ships stay the same. `assertSee()` and `assertNotSee()`
+  replace the "any selector" assertions:
+
+```php
+$this->browser()
+    ->visit('/ships')
+    ->assertSuccessful()
+    ->assertSeeIn('h1', 'Ships in dock')
+    ->assertSee('3 ships currently in dock')
+    ->assertElementCount('main ul > li', 3)
+    ->assertSee('Ship A')
+    ->assertSee('Ship B')
+    ->assertSee('Ship D')
+    ->assertNotSee('Ship C')
+;
+```
+
+- Run the suite: green.
+- Refactor `BookRepairTest`, the big payoff. Fill in each field by its label, just like
+  in the browser: pick the ship by name, the priority radio by its label. Click the
+  button by its text:
+
+```php
+$this->browser()
+    ->visit('/book-repair')
+    ->assertSuccessful()
+    ->assertSeeIn('h1', 'Book a repair')
+    ->selectField('Ship', 'Ship A')
+    ->fillField('Your email', 'captain@shipshape.space')
+    ->selectField('Low')
+    ->fillField('What\'s wrong?', 'The warp core hums in B-flat')
+    ->click('Book repair')
+    ->assertOn('/ships/'.$ship->getSlug())
+    ->assertSee('filed for Ship A. Our engineers are on it!')
+;
+```
+
+- Point out: redirects are followed automatically, so `assertOn()` checks where we
+  landed. No form name, no ship ID, no `low` value.
+- The `RepairTicketFactory` pre-assertion and the database assertions stay exactly as
+  they are.
+- Run the suite: green.
+- Nothing calls `createClient()` or uses `WebTestCase`'s assertions anymore. Switch
+  `FeatureTestCase` to extend `KernelTestCase`: that's all the browser needs:
+
+```php
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+
+#[ResetDatabase]
+abstract class FeatureTestCase extends KernelTestCase
+{
+    use HasBrowser;
+}
+```
+
+- Run the suite one last time: still green.
+- Tease: next, submit a bad booking and test the validation errors
