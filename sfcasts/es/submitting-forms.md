@@ -11,20 +11,21 @@ creado en la base de datos.
 Esto requiere una nueva clase de prueba. Podríamos usar el generador, pero la crearé a mano: en
 el directorio `Feature/`, crea una nueva clase PHP llamada `BookRepairTest`. Haz que herede de
 nuestra nueva clase `FeatureTestCase`. Eso es todo lo que tenemos que hacer ahora para cada nueva clase de prueba de funcionalidades: el
-reinicio de la base de datos ya está configurado.
+restablecimiento de la base de datos ya está listo.
 
 Añade un nuevo método de prueba: `public function testBooksRepair()`. Empieza creando el
 cliente: `$client = static::createClient()`.
 
 Lo primero que quiero es una preasertión. Sabemos que la base de datos se está reiniciando, pero
 vamos a comprobarlo. Esta prueba creará un ticket de reparación, así que coge `RepairTicketFactory`, llama a
-`assert()` sobre él y, a continuación, a `empty()`. Es una comprobación de que no haya ningún ticket
-cuando empiece la prueba.
+`assert()` sobre él y, a continuación, a `empty()`. Es una comprobación básica para asegurarnos de que no hay tickets
+cuando empieza la prueba.
 
 A continuación, crea una nave: `$ship = ShipFactory::createOne()` con `'name' => 'Ship A'`. Después,`$client->request()`: una petición de tipo « `GET` » a `/book-repair`.
 
 Añade algunas comprobaciones rápidas: `$this->assertResponseIsSuccessful()`. De vuelta en el
-navegador, pulsa «Reservar una reparación»: el `h1` dice «Reservar una reparación». Así que,`$this->assertSelectorTextContains()` con `h1` y «Reservar una reparación»:
+navegador, pulsa «Reservar una reparación»: el `h1` dice «Reservar una reparación». Así que,
+`$this->assertSelectorTextContains()` con `h1` y «Reservar una reparación»:
 
 [[[ code('eeeb0a6f8018c04c9b79c3e6d9a1ed4c') ]]]
 
@@ -84,7 +85,7 @@ symfony php bin/phpunit
 ```
 
 ¡Un error! Apunta a la línea 34 de `BookRepairTest`... y es que tengo un error tipográfico: el
-mensaje flash de la página dice «filed for Ship A», y yo escribí «file». Lo arreglaré y volveré a ejecutar las pruebas:
+mensaje de la página dice «filed for Ship A», y yo escribí «file». Lo corregiré y volveré a ejecutar las pruebas:
 
 ```terminal-silent
 symfony php bin/phpunit
