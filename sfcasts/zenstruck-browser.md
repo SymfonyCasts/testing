@@ -1,3 +1,45 @@
+---
+challenges:
+    - key: browser-fill-by-label
+      question: |
+          With zenstruck/browser, the booking test fills in the email using
+          `->fillField('Your email', 'captain@shipshape.space')`. What is `Your email`?
+      answers:
+          - The field's label, the same text a real user sees on the page
+          - The field's `name` attribute from the HTML
+          - The property name on the form's data class
+          - A CSS selector for the input
+      explanation: |
+          The browser lets you fill in forms the way a user would: by the labels on the page.
+          No digging the field names out of the HTML, and no nested arrays.
+    - key: browser-follows-redirects
+      question: |
+          After `->click('Book repair')`, the browser version of the test goes straight to
+          `->assertOn('/ships/'.$ship->getSlug())`, with no `followRedirect()` call. Why
+          does that work?
+      answers:
+          - By default, zenstruck/browser follows redirects automatically
+          - "`assertOn()` follows the redirect before checking the URL"
+          - The form doesn't redirect when it's submitted from a test
+          - "`KernelTestCase` makes every request follow redirects"
+      explanation: |
+          Unlike Symfony's test client, the browser follows redirects by default. After
+          clicking the button, you're already on the page you landed on, so you just assert
+          where that is. Want to check the redirect itself? Intercept it before clicking:
+
+          ```php
+          $this->browser()
+              // ...
+              ->interceptRedirects()
+              ->click('Book repair')
+              ->assertRedirectedTo('/ships/'.$ship->getSlug())
+          ;
+          ```
+
+          `assertRedirectedTo()` checks for the redirect, follows it, then asserts you
+          landed on that page.
+---
+
 # Writing Fluent Tests with zenstruck/browser
 
 This `BookRepairTest` is looking a bit gnarly. There's a lot going on here, and a lot of
@@ -28,8 +70,7 @@ All green: the perfect spot to refactor from.
 
 In `FeatureTestCase`, add a trait: `use HasBrowser`. This adds a special `browser()`
 method to all of our feature tests:
-
-
+[[[ code_block({"sha": "53362bff249d2c06325f02a02caa9d0c30096548", "step": "7-browser", "file": "tests/Feature/FeatureTestCase.php", "lines": "6,9-13"}) ]]]
 
 ## Refactoring `HomepageTest`
 
@@ -42,7 +83,7 @@ another `->assertSeeIn()`: the `nav` should contain "Book a repair".
 
 That duplicates the whole test, so delete the old code:
 
-
+[[[ code_block({"sha": "53362bff249d2c06325f02a02caa9d0c30096548", "step": "7-browser", "file": "tests/Feature/HomepageTest.php", "lines": "5-16"}) ]]]
 
 Jump back to the terminal and run the suite again:
 
@@ -68,12 +109,12 @@ don't really care which tag "Latte-class" is in, so use `->assertSee('Latte-clas
 This doesn't look at the raw response: it looks at the actual *text* inside all the
 HTML on the page. That's done, so delete the old code below:
 
-
+[[[ code_block({"sha": "53362bff249d2c06325f02a02caa9d0c30096548", "step": "7-browser", "file": "tests/Feature/ShipTest.php", "lines": "7-22,50"}) ]]]
 
 Now `testUnknownShipIs404()`: `$this->browser()`, `->visit()` with the ship's path,
 then `->assertStatus(404)`. That's it for this test:
 
-
+[[[ code_block({"sha": "53362bff249d2c06325f02a02caa9d0c30096548", "step": "7-browser", "file": "tests/Feature/ShipTest.php", "lines": "7-8,24-30,50"}) ]]]
 
 Next, the listing page test. Again, remove the client from the top, so we truly
 create all our data first. Then `$this->browser()`, `->visit('/ships')`,
@@ -84,7 +125,7 @@ For the ship names, use `->assertSee()` too: `->assertSee('Ship A')`, then dupli
 twice for Ship B and Ship D. And there's an opposite of `assertSee()`:
 `->assertNotSee('Ship C')`:
 
-
+[[[ code_block({"sha": "53362bff249d2c06325f02a02caa9d0c30096548", "step": "7-browser", "file": "tests/Feature/ShipTest.php", "lines": "7-8,32-33,38-50"}) ]]]
 
 This test is done too. Perfect.
 
@@ -118,8 +159,7 @@ message with `->assertSee()`: at this point, we don't care where it is on the pa
 
 Now delete everything from the old version... except the Foundry assertions at the
 bottom:
-
-
+[[[ code_block({"sha": "53362bff249d2c06325f02a02caa9d0c30096548", "step": "7-browser", "file": "tests/Feature/BookRepairTest.php", "lines": "9-29,39-40"}) ]]]
 
 I don't know about you, but I think that reads a *heck* of a lot better than the
 previous version! Let's see if the refactor was correct. Go to your terminal and rerun
@@ -136,8 +176,7 @@ fluent interface.
 
 One last, optional thing. Tests using the browser don't need `WebTestCase`, so
 `FeatureTestCase` can extend `KernelTestCase` instead:
-
-
+[[[ code_block({"sha": "53362bff249d2c06325f02a02caa9d0c30096548", "step": "7-kerneltestcase", "file": "tests/Feature/FeatureTestCase.php", "lines": "5,9-13"}) ]]]
 
 That's totally up to you. I like it because it removes the huge number of extra
 methods `WebTestCase` adds, which we're not using anymore: we're using the browser now.
