@@ -54,7 +54,17 @@
             "id": "6-extend-test",
             "name": "6. extend test",
             "description": null
+        },
+        {
+            "id": "7-browser",
+            "name": "7. browser",
+            "description": null
+        },
+        {
+            "id": "7-kerneltestcase",
+            "name": "7. kerneltestcase",
+            "description": null
         }
     ],
-    "sha": "918e64aae1a8a388c27afffb8854f64743a6c583"
+    "sha": "5b5bffb81205f3dfa69c7ea467f58ceb17d81d7b"
 }

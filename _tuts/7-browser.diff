@@ -1,0 +1,440 @@
+diff --git a/composer.json b/composer.json
+index c40625d..bfb5d52 100644
+--- a/composer.json
++++ b/composer.json
+@@ -109,6 +109,7 @@
+         "symfony/maker-bundle": "^1.0",
+         "symfony/stopwatch": "7.4.*",
+         "symfony/web-profiler-bundle": "7.4.*",
++        "zenstruck/browser": "^1.16",
+         "zenstruck/foundry": "^2.17"
+     }
+ }
+diff --git a/composer.lock b/composer.lock
+index b2dd6bb..5ed2b08 100644
+--- a/composer.lock
++++ b/composer.lock
+@@ -4,7 +4,7 @@
+         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+         "This file is @generated automatically"
+     ],
+-    "content-hash": "2a77c07013e37ec558a9a238ad4dea34",
++    "content-hash": "792f1f145d6ca6a063d6580f761265d6",
+     "packages": [
+         {
+             "name": "composer/semver",
+@@ -8026,6 +8026,74 @@
+         }
+     ],
+     "packages-dev": [
++        {
++            "name": "behat/mink",
++            "version": "v1.13.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/minkphp/Mink.git",
++                "reference": "9b08f62937c173affe070c04bb072d7ea1db1be5"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/minkphp/Mink/zipball/9b08f62937c173affe070c04bb072d7ea1db1be5",
++                "reference": "9b08f62937c173affe070c04bb072d7ea1db1be5",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=7.2",
++                "symfony/css-selector": "^4.4 || ^5.0 || ^6.0 || ^7.0 || ^8.0"
++            },
++            "require-dev": {
++                "jetbrains/phpstorm-attributes": "*",
++                "phpstan/phpstan": "^1.12.32",
++                "phpstan/phpstan-phpunit": "^1.3",
++                "phpunit/phpunit": "^8.5.22 || ^9.5.11",
++                "symfony/error-handler": "^4.4 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
++                "symfony/phpunit-bridge": "^5.4 || ^6.0 || ^7.0 || ^8.0"
++            },
++            "suggest": {
++                "behat/mink-browserkit-driver": "fast headless driver for any app without JS emulation",
++                "behat/mink-selenium2-driver": "slow, but JS-enabled driver for any app (requires Selenium2)",
++                "behat/mink-zombie-driver": "fast and JS-enabled headless driver for any app (requires node.js)",
++                "dmore/chrome-mink-driver": "fast and JS-enabled driver for any app (requires chromium or google chrome)"
++            },
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-master": "1.x-dev"
++                }
++            },
++            "autoload": {
++                "psr-4": {
++                    "Behat\\Mink\\": "src/"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Konstantin Kudryashov",
++                    "email": "ever.zet@gmail.com",
++                    "homepage": "http://everzet.com"
++                }
++            ],
++            "description": "Browser controller/emulator abstraction for PHP",
++            "homepage": "https://mink.behat.org/",
++            "keywords": [
++                "browser",
++                "testing",
++                "web"
++            ],
++            "support": {
++                "issues": "https://github.com/minkphp/Mink/issues",
++                "source": "https://github.com/minkphp/Mink/tree/v1.13.0"
++            },
++            "time": "2025-11-22T12:18:15+00:00",
++            "published-time": "2025-11-22T12:18:57+00:00"
++        },
+         {
+             "name": "fakerphp/faker",
+             "version": "v1.24.1",
+@@ -10539,6 +10607,151 @@
+             "time": "2025-12-07T01:59:12+00:00",
+             "published-time": "2025-12-07T01:59:15+00:00"
+         },
++        {
++            "name": "zenstruck/browser",
++            "version": "v1.16.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/zenstruck/browser.git",
++                "reference": "978ffa85d2350b106896f18ba5688cad2301360a"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/zenstruck/browser/zipball/978ffa85d2350b106896f18ba5688cad2301360a",
++                "reference": "978ffa85d2350b106896f18ba5688cad2301360a",
++                "shasum": ""
++            },
++            "require": {
++                "behat/mink": "^1.8",
++                "php": ">=8.2",
++                "symfony/browser-kit": "^6.4|^7.0|^8.0",
++                "symfony/css-selector": "^6.4|^7.0|^8.0",
++                "symfony/dom-crawler": "^6.4|^7.0|^8.0",
++                "symfony/framework-bundle": "^6.4|^7.0|^8.0",
++                "zenstruck/assert": "^1.1",
++                "zenstruck/callback": "^1.4.2"
++            },
++            "conflict": {
++                "playwright-php/playwright": "<1.6.0",
++                "playwright-php/playwright-symfony": "<0.12"
++            },
++            "require-dev": {
++                "brianium/paratest": "^6.11|^7.0",
++                "justinrainbow/json-schema": "^5.3",
++                "mtdowling/jmespath.php": "^2.6",
++                "phpstan/phpstan": "^2.0",
++                "phpunit/phpunit": "^9.6.21|^10.4|^11.5|^12.0|^13.0",
++                "playwright-php/playwright": "^1.6.0",
++                "playwright-php/playwright-symfony": "^0.12",
++                "symfony/console": "^6.4|^7.0|^8.0",
++                "symfony/json-path": "^7.4.23|^8.1.11",
++                "symfony/mime": "^6.4|^7.0|^8.0",
++                "symfony/panther": "^1.1|^2.0.1",
++                "symfony/phpunit-bridge": "^6.4|^7.0|^8.0",
++                "symfony/security-bundle": "^6.4|^7.0|^8.0"
++            },
++            "suggest": {
++                "justinrainbow/json-schema": "Json schema validator. Needed to use Json::assertMatchesSchema().",
++                "mtdowling/jmespath.php": "PHP implementation for JMESPath. Needed to use Json assertions.",
++                "symfony/json-path": "PHP implementation for JSONPath (RFC 9535). Needed to use Json::usingJsonPath()."
++            },
++            "type": "library",
++            "autoload": {
++                "psr-4": {
++                    "Zenstruck\\": "src/"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Kevin Bond",
++                    "email": "kevinbond@gmail.com"
++                }
++            ],
++            "description": "A fluent interface for your Symfony functional tests.",
++            "homepage": "https://github.com/zenstruck/browser",
++            "keywords": [
++                "dev",
++                "symfony",
++                "test"
++            ],
++            "support": {
++                "issues": "https://github.com/zenstruck/browser/issues",
++                "source": "https://github.com/zenstruck/browser/tree/v1.16.0"
++            },
++            "funding": [
++                {
++                    "url": "https://github.com/kbond",
++                    "type": "github"
++                },
++                {
++                    "url": "https://github.com/nikophil",
++                    "type": "github"
++                }
++            ],
++            "time": "2026-12-12T12:47:36+00:00",
++            "published-time": "2026-12-12T12:47:40+00:00"
++        },
++        {
++            "name": "zenstruck/callback",
++            "version": "v1.5.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/zenstruck/callback.git",
++                "reference": "eed9a532fd8974368e60c4a2550ed65eab7e5432"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/zenstruck/callback/zipball/eed9a532fd8974368e60c4a2550ed65eab7e5432",
++                "reference": "eed9a532fd8974368e60c4a2550ed65eab7e5432",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=7.2.5",
++                "symfony/polyfill-php80": "^1.14"
++            },
++            "require-dev": {
++                "symfony/phpunit-bridge": "^5.2"
++            },
++            "type": "library",
++            "autoload": {
++                "psr-4": {
++                    "Zenstruck\\": "src/"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Kevin Bond",
++                    "email": "kevinbond@gmail.com"
++                }
++            ],
++            "description": "Callable wrapper to validate and inject arguments.",
++            "homepage": "https://github.com/zenstruck/callback",
++            "keywords": [
++                "callable",
++                "callback",
++                "utility"
++            ],
++            "support": {
++                "issues": "https://github.com/zenstruck/callback/issues",
++                "source": "https://github.com/zenstruck/callback/tree/v1.5.0"
++            },
++            "funding": [
++                {
++                    "url": "https://github.com/kbond",
++                    "type": "github"
++                }
++            ],
++            "time": "2022-08-31T14:56:15+00:00",
++            "published-time": "2022-08-31T14:56:56+00:00"
++        },
+         {
+             "name": "zenstruck/foundry",
+             "version": "v2.17.0",
+diff --git a/phpunit.dist.xml b/phpunit.dist.xml
+index f312c20..7abd0fb 100644
+--- a/phpunit.dist.xml
++++ b/phpunit.dist.xml
+@@ -15,6 +15,7 @@
+         <ini name="error_reporting" value="-1" />
+         <server name="APP_ENV" value="test" force="true" />
+         <server name="SHELL_VERBOSITY" value="-1" />
++        <server name="BROWSER_ALWAYS_START_WEBSERVER" value="1"/>
+     </php>
+ 
+     <testsuites>
+diff --git a/symfony.lock b/symfony.lock
+index 9101092..1c965b8 100644
+--- a/symfony.lock
++++ b/symfony.lock
+@@ -331,6 +331,15 @@
+     "twig/extra-bundle": {
+         "version": "v3.29.0"
+     },
++    "zenstruck/browser": {
++        "version": "1.16",
++        "recipe": {
++            "repo": "github.com/symfony/recipes",
++            "branch": "main",
++            "version": "1.9",
++            "ref": "98ea0fbe24749dd1a84976de6f53dbb608046f16"
++        }
++    },
+     "zenstruck/foundry": {
+         "version": "2.17",
+         "recipe": {
+diff --git a/tests/Feature/BookRepairTest.php b/tests/Feature/BookRepairTest.php
+index 13c8938..185711b 100644
+--- a/tests/Feature/BookRepairTest.php
++++ b/tests/Feature/BookRepairTest.php
+@@ -10,29 +10,23 @@ class BookRepairTest extends FeatureTestCase
+ {
+     public function testBooksRepair(): void
+     {
+-        $client = static::createClient();
+-
+         RepairTicketFactory::assert()->empty();
+ 
+         $ship = ShipFactory::createOne(['name' => 'Ship A']);
+ 
+-        $client->request('GET', '/book-repair');
+-
+-        $this->assertResponseIsSuccessful();
+-        $this->assertSelectorTextContains('h1', 'Book a repair');
+-
+-        $client->submitForm('Book repair', [
+-            'book_repair' => [
+-                'ship' => (string) $ship->getId(),
+-                'reporterEmail' => 'captain@shipshape.space',
+-                'priority' => 'low',
+-                'description' => 'The warp core hums in B-flat',
+-            ],
+-        ]);
+-
+-        $this->assertResponseRedirects('/ships/'.$ship->getSlug());
+-        $client->followRedirect();
+-        $this->assertSelectorTextContains('main', 'filed for Ship A. Our engineers are on it!');
++        $this->browser()
++            ->visit('/book-repair')
++            ->assertSuccessful()
++            ->assertSeeIn('h1', 'Book a repair')
++            ->selectField('Ship', 'Ship A')
++            ->fillField('Your email', 'captain@shipshape.space')
++            ->selectField('Low')
++            ->fillField('What\'s wrong', 'The warp core hums in B-flat')
++            ->click('Book repair')
++            ->assertOn('/ships/'.$ship->getSlug())
++            ->assertSuccessful()
++            ->assertSee('filed for Ship A. Our engineers are on it!')
++        ;
+ 
+         RepairTicketFactory::assert()->count(1);
+ 
+diff --git a/tests/Feature/FeatureTestCase.php b/tests/Feature/FeatureTestCase.php
+index d833f9f..4a7f49e 100644
+--- a/tests/Feature/FeatureTestCase.php
++++ b/tests/Feature/FeatureTestCase.php
+@@ -3,9 +3,11 @@
+ namespace App\Tests\Feature;
+ 
+ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
++use Zenstruck\Browser\Test\HasBrowser;
+ use Zenstruck\Foundry\Attribute\ResetDatabase;
+ 
+ #[ResetDatabase]
+ abstract class FeatureTestCase extends WebTestCase
+ {
++    use HasBrowser;
+ }
+diff --git a/tests/Feature/HomepageTest.php b/tests/Feature/HomepageTest.php
+index ecff079..eebe376 100644
+--- a/tests/Feature/HomepageTest.php
++++ b/tests/Feature/HomepageTest.php
+@@ -6,11 +6,11 @@ class HomepageTest extends FeatureTestCase
+ {
+     public function testHomepageLoads(): void
+     {
+-        $client = static::createClient();
+-        $crawler = $client->request('GET', '/');
+-
+-        $this->assertResponseIsSuccessful();
+-        $this->assertPageTitleContains('Starship repair');
+-        $this->assertSelectorTextContains('nav', 'Book a repair');
++        $this->browser()
++            ->visit('/')
++            ->assertSuccessful()
++            ->assertSeeIn('title', 'Starship repair')
++            ->assertSeeIn('nav', 'Book a repair')
++        ;
+     }
+ }
+diff --git a/tests/Feature/ShipTest.php b/tests/Feature/ShipTest.php
+index ce30c94..b308775 100644
+--- a/tests/Feature/ShipTest.php
++++ b/tests/Feature/ShipTest.php
+@@ -8,46 +8,43 @@ class ShipTest extends FeatureTestCase
+ {
+     public function testShipShow(): void
+     {
+-        $client = static::createClient();
+-
+         $ship = ShipFactory::createOne([
+             'name' => 'USS Espresso',
+             'model' => 'Latte-class',
+         ]);
+ 
+-        $crawler = $client->request('GET', '/ships/'.$ship->getSlug());
+-
+-        $this->assertResponseIsSuccessful();
+-        $this->assertSelectorTextContains('h1', 'USS Espresso');
+-        $this->assertAnySelectorTextContains('p', 'Latte-class');
++        $this->browser()
++            ->visit('/ships/'.$ship->getSlug())
++            ->assertSuccessful()
++            ->assertSeeIn('h1', 'USS Espresso')
++            ->assertSee('Latte-class')
++        ;
+     }
+ 
+     public function testUnknownShipIs404(): void
+     {
+-        $client = static::createClient();
+-        $crawler = $client->request('GET', '/ships/uss-espresso');
+-
+-        $this->assertResponseStatusCodeSame(404);
++        $this->browser()
++            ->visit('/ships/uss-espresso')
++            ->assertStatus(404)
++        ;
+     }
+ 
+     public function testShipsInDock(): void
+     {
+-        $client = static::createClient();
+-
+         ShipFactory::createOne(['name' => 'Ship A']);
+         ShipFactory::createOne(['name' => 'Ship B']);
+         ShipFactory::new()->departed()->create(['name' => 'Ship C']);
+         ShipFactory::createOne(['name' => 'Ship D']);
+ 
+-        $client->request('GET', '/ships');
+-
+-        $this->assertResponseIsSuccessful();
+-        $this->assertSelectorTextContains('h1', 'Ships in dock');
+-        $this->assertAnySelectorTextContains('main', '3 ships currently in dock');
+-        $this->assertSelectorCount(3, 'main ul > li');
+-        $this->assertAnySelectorTextContains('main ul h2', 'Ship A');
+-        $this->assertAnySelectorTextContains('main ul h2', 'Ship B');
+-        $this->assertAnySelectorTextContains('main ul h2', 'Ship D');
+-        $this->assertAnySelectorTextNotContains('main', 'Ship C');
++        $this->browser()
++            ->visit('/ships')
++            ->assertSuccessful()
++            ->assertSeeIn('h1', 'Ships in dock')
++            ->assertSee('3 ships currently in dock')
++            ->assertSee('Ship A')
++            ->assertSee('Ship B')
++            ->assertSee('Ship D')
++            ->assertNotSee('Ship C')
++        ;
+     }
+ }

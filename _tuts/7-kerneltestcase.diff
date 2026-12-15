@@ -1,0 +1,19 @@
+diff --git a/tests/Feature/FeatureTestCase.php b/tests/Feature/FeatureTestCase.php
+index 4a7f49e..25ff54d 100644
+--- a/tests/Feature/FeatureTestCase.php
++++ b/tests/Feature/FeatureTestCase.php
+@@ -2,12 +2,12 @@
+ 
+ namespace App\Tests\Feature;
+ 
+-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
++use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+ use Zenstruck\Browser\Test\HasBrowser;
+ use Zenstruck\Foundry\Attribute\ResetDatabase;
+ 
+ #[ResetDatabase]
+-abstract class FeatureTestCase extends WebTestCase
++abstract class FeatureTestCase extends KernelTestCase
+ {
+     use HasBrowser;
+ }
