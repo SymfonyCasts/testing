@@ -1,0 +1,335 @@
+WEBVTT
+
+00:00:02.056 --> 00:00:04.866 align:middle
+Vamos a crear una prueba que rellene el
+formulario «Solicitar una reparación» y,
+
+00:00:05.016 --> 00:00:06.736 align:middle
+a continuación, confirme
+que se ha creado un ticket.
+
+00:00:06.736 --> 00:00:09.436 align:middle
+Primero, echa un vistazo a
+cómo se ve en el navegador.
+
+00:00:09.966 --> 00:00:15.616 align:middle
+Elige una nave, pon quick@espresso.space en el correo
+electrónico, establece la prioridad en «Baja»
+
+00:00:15.906 --> 00:00:19.116 align:middle
+y, en la descripción, escribe: «El
+núcleo de warp zumba en si bemol».
+
+00:00:19.666 --> 00:00:21.306 align:middle
+Haz clic en «Solicitar reparación» y...
+
+00:00:21.556 --> 00:00:22.846 align:middle
+aparece un mensaje emergente.
+
+00:00:23.096 --> 00:00:24.436 align:middle
+Es bueno comprobar que esto funciona.
+
+00:00:24.906 --> 00:00:28.816 align:middle
+Nuestra prueba también se asegurará de que
+el ticket se haya creado en la base de datos.
+
+00:00:28.816 --> 00:00:30.436 align:middle
+Para ello, crearemos una nueva clase de prueba.
+
+00:00:30.806 --> 00:00:34.896 align:middle
+Podríamos usar el generador, pero la
+crearé a mano: en el directorio Feature/,
+
+00:00:35.046 --> 00:00:38.086 align:middle
+crea una nueva clase PHP
+llamada BookRepairTest.
+
+00:00:39.186 --> 00:00:42.306 align:middle
+Haz que herede de nuestra
+nueva clase FeatureTestCase.
+
+00:00:42.306 --> 00:00:45.106 align:middle
+Eso es todo lo que tenemos que hacer ahora con
+cada nueva clase de prueba de funcionalidades:
+
+00:00:45.366 --> 00:00:48.646 align:middle
+el restablecimiento de la base
+de datos ya está configurado.
+
+00:00:48.646 --> 00:00:52.426 align:middle
+Añade un nuevo método de prueba:
+public function testBooksRepair().
+
+00:00:52.426 --> 00:00:58.076 align:middle
+Empieza creando el cliente:
+$client = static::createClient().
+
+00:00:58.876 --> 00:01:01.066 align:middle
+Lo primero que quiero es una preasertión.
+
+00:01:01.566 --> 00:01:04.376 align:middle
+Sabemos que la base de datos se está
+restableciendo, pero vamos a comprobarlo.
+
+00:01:04.646 --> 00:01:08.646 align:middle
+Esta prueba creará un ticket de reparación,
+así que coge RepairTicketFactory,
+
+00:01:08.886 --> 00:01:11.636 align:middle
+llama a assert() sobre él
+y, a continuación, empty().
+
+00:01:12.256 --> 00:01:16.136 align:middle
+Es una comprobación de que no haya
+ningún ticket cuando empiece la prueba.
+
+00:01:16.136 --> 00:01:17.216 align:middle
+A continuación, crea un envío:
+
+00:01:17.216 --> 00:01:23.606 align:middle
+$ship = ShipFactory::createOne()
+con 'name' => 'Ship A'.
+
+00:01:24.726 --> 00:01:29.426 align:middle
+Después, $client->request():
+una petición GET a /book-repair.
+
+00:01:30.366 --> 00:01:34.736 align:middle
+Añade algunas comprobaciones rápidas:
+$this->assertResponseIsSuccessful().
+
+00:01:35.366 --> 00:01:39.516 align:middle
+Vuelve al navegador y pulsa «Reservar una
+reparación»: el h1 dice «Reservar una reparación».
+
+00:01:39.516 --> 00:01:47.776 align:middle
+Así que, $this->assertSelectorTextContains() con h1
+y «Reservar una reparación»: aún queda más por hacer
+
+00:01:47.776 --> 00:01:54.106 align:middle
+en esta prueba, pero ejecutémosla ya para obtener
+una respuesta rápida: symfony php bin/phpunit
+
+00:01:55.026 --> 00:01:56.736 align:middle
+Funciona: vamos por buen camino.
+
+00:01:57.256 --> 00:01:58.806 align:middle
+Ahora tenemos que enviar el formulario.
+
+00:01:59.456 --> 00:02:02.066 align:middle
+Hazlo con $client->submitForm().
+
+00:02:02.826 --> 00:02:06.006 align:middle
+Su primer argumento selecciona el
+formulario, y la forma más fácil es
+
+00:02:06.006 --> 00:02:08.266 align:middle
+a través de su botón de envío:
+«Solicitar reparación».
+
+00:02:08.936 --> 00:02:11.706 align:middle
+El segundo argumento es una matriz
+con los datos que queremos enviar.
+
+00:02:12.216 --> 00:02:13.676 align:middle
+Esta parte es un poco complicada.
+
+00:02:14.166 --> 00:02:16.206 align:middle
+Echa un vistazo al campo de correo
+electrónico en el navegador.
+
+00:02:17.146 --> 00:02:23.966 align:middle
+El nombre del formulario es book_repair, y el
+nombre de este campo es book_repair[reporterEmail].
+
+00:02:24.576 --> 00:02:28.706 align:middle
+Así es como Symfony crea los formularios:
+es como una matriz «aplanada» en HTML.
+
+00:02:29.416 --> 00:02:33.316 align:middle
+Nuestra prueba tiene que seguir la misma
+estructura, pero podemos usar una matriz anidada.
+
+00:02:33.316 --> 00:02:39.106 align:middle
+Para el segundo argumento de ` submitForm()`, usa un array
+con la clave ` book_repair `: el nombre del formulario.
+
+00:02:39.106 --> 00:02:42.356 align:middle
+Sus datos utilizan los nombres
+que hay entre corchetes.
+
+00:02:42.976 --> 00:02:46.536 align:middle
+El primer campo es ` book_repair[ship]`,
+así que añade ` ship`.
+
+00:02:47.176 --> 00:02:52.446 align:middle
+Es un menú desplegable, así que el valor es el ID
+del barco, en forma de cadena: ` $ship->getId()`.
+
+00:02:53.666 --> 00:03:02.796 align:middle
+El siguiente campo es ` reporterEmail`:
+ponlo en ` captain@shipshape.space`.
+
+00:03:02.796 --> 00:03:03.896 align:middle
+Luego viene la prioridad.
+
+00:03:04.516 --> 00:03:10.836 align:middle
+Son botones de opción, todos con el nombre «
+book_repair[priority] », y cada uno tiene un « value ».
+
+00:03:10.836 --> 00:03:12.776 align:middle
+Pon « priority » en « low ».
+
+00:03:15.746 --> 00:03:25.286 align:middle
+El último campo es el área de texto de la descripción:
+pon « description » en «The warp core hums in B-flat»:
+
+00:03:26.866 --> 00:03:29.006 align:middle
+Cuando envías este formulario, te redirige.
+
+00:03:29.186 --> 00:03:32.736 align:middle
+Compruébalo con
+$this->assertResponseRedirects().
+
+00:03:33.226 --> 00:03:35.276 align:middle
+Podemos pasar la URL a la
+que debería redirigir.
+
+00:03:35.276 --> 00:03:40.766 align:middle
+Tras enviarlo, llegamos a la página de la nave,
+así que pasa '/ships/'.$ship->getSlug().
+
+00:03:40.956 --> 00:03:43.306 align:middle
+Al enviar
+
+00:03:43.306 --> 00:03:48.076 align:middle
+el formulario, la redirección no se realiza
+automáticamente: se intercepta. Para
+
+00:03:48.456 --> 00:03:51.616 align:middle
+seguirla, llama a
+$client->followRedirect(). Ahora
+
+00:03:52.456 --> 00:03:53.876 align:middle
+comprueba el mensaje flash con
+
+00:03:53.876 --> 00:03:58.506 align:middle
+$this->assertSelectorTextContains(),
+mirando dentro de main. Podríamos
+
+00:03:59.116 --> 00:04:05.096 align:middle
+comprobar dentro del propio elemento flash, pero
+limitémonos a asegurarnos de que el texto existe. El
+
+00:04:05.096 --> 00:04:09.496 align:middle
+flash también incluye el número de ticket, pero
+voy a simplificarlo al máximo y comprobaré el final
+
+00:04:09.496 --> 00:04:13.636 align:middle
+del mensaje: «registrado para el barco A.
+¡Nuestros ingenieros ya están en ello!». Así
+
+00:04:14.956 --> 00:04:17.776 align:middle
+nos aseguramos de que el barco
+está incluido: Un recordatorio:
+
+00:04:17.776 --> 00:04:20.206 align:middle
+no tienes que probar todo lo
+que hay en la página. Haz
+
+00:04:20.486 --> 00:04:21.736 align:middle
+lo que te parezca más lógico. Vamos a
+
+00:04:21.736 --> 00:04:23.836 align:middle
+parar aquí.
+
+00:04:24.066 --> 00:04:26.976 align:middle
+Todavía queremos comprobar que el ticket
+se ha creado en la base de datos, pero
+
+00:04:27.166 --> 00:04:31.236 align:middle
+primero asegurémonos de que
+esto pasa: ¡Un error! Se
+
+00:04:31.636 --> 00:04:34.966 align:middle
+refiere a la línea 34 de BookRepairTest... y
+
+00:04:34.966 --> 00:04:40.206 align:middle
+solo tengo un error tipográfico: el texto en flash de la
+página dice «filed for Ship A», y yo escribí «file». Voy a
+
+00:04:40.506 --> 00:04:43.776 align:middle
+corregirlo y volveré a ejecutar las
+pruebas: ¡Todo bien! A continuación,
+
+00:04:44.356 --> 00:04:46.406 align:middle
+unas verificaciones de la
+base de datos. Primero,
+
+00:04:46.406 --> 00:04:51.046 align:middle
+haz lo contrario de nuestra preaserción:
+comprueba que ahora hay un ticket con
+
+00:04:51.186 --> 00:04:56.196 align:middle
+RepairTicketFactory::assert()->count(1).
+A continuación,
+
+00:04:56.916 --> 00:04:59.706 align:middle
+recupéralo para que podamos hacer
+comprobaciones sobre él. Sabemos
+
+00:04:59.996 --> 00:05:05.516 align:middle
+que solo hay uno, así que escribe $ticket
+= RepairTicketFactory::first(). Ese es
+
+00:05:05.726 --> 00:05:07.626 align:middle
+sin duda el que acabamos de crear. Ahora
+
+00:05:08.226 --> 00:05:12.006 align:middle
+escribe $this->assertSame() con nuestro
+«ship» de antes, $ship->getId(),
+
+00:05:12.096 --> 00:05:18.046 align:middle
+y $ticket->getShip()->getId(). Luego
+
+00:05:18.786 --> 00:05:20.966 align:middle
+$this->assertSame() con
+
+00:05:21.326 --> 00:05:26.536 align:middle
+captain@shipshape.space y
+$ticket->getReporterEmail(). Otra
+
+00:05:27.536 --> 00:05:32.616 align:middle
+$this->assertSame(): copia el
+texto de la descripción de antes y
+
+00:05:32.616 --> 00:05:37.206 align:middle
+compáralo con $ticket->getDescription(). La
+
+00:05:37.736 --> 00:05:42.936 align:middle
+última es la prioridad: $this->assertSame()
+con TicketPriority::Low y
+
+00:05:43.346 --> 00:05:48.326 align:middle
+$ticket->getPriority(): Así nos aseguramos de que
+todo lo que hemos rellenado en el formulario haya acabado
+
+00:05:48.326 --> 00:05:50.926 align:middle
+en el nuevo ticket de la base de datos. Ejecuta
+
+00:05:50.926 --> 00:05:53.296 align:middle
+de nuevo las pruebas: ¡Todo bien! 37
+
+00:05:53.296 --> 00:05:56.266 align:middle
+aserciones frente a las 32 de antes. No
+
+00:05:56.886 --> 00:05:58.876 align:middle
+sé tú, pero a mí enviar el formulario con
+
+00:05:58.876 --> 00:06:01.756 align:middle
+el cliente BrowserKit de Symfony
+me parece bastante pesado. Próximo
+
+00:06:02.436 --> 00:06:07.286 align:middle
+paso: ¡vamos a refactorizar esto para crear
+una interfaz más fluida con zenstruck/browser!
