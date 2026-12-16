@@ -182,7 +182,7 @@ Pon « priority » en « low ».
 
 00:03:15.746 --> 00:03:25.286 align:middle
 El último campo es el área de texto de la descripción:
-pon description en «El núcleo de warp zumba en si bemol»:
+configura description como «El núcleo de warp zumba en si bemol»:
 
 00:03:26.866 --> 00:03:29.006 align:middle
 Cuando se envía este formulario,
