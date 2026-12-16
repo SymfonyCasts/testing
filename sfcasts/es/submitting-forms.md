@@ -1,10 +1,9 @@
 # Enviar formularios con el cliente BrowserKit
 
 Vamos a crear una prueba que rellene el formulario «Solicitar una reparación» y luego confirme que se ha
-creado un ticket. Primero, echa un vistazo a cómo se ve en el navegador. Elige una nave, pon`quick@espresso.space` en el correo electrónico, establece la prioridad en «Baja» y, en la
+creado un ticket. Primero, echa un vistazo a cómo se ve en el navegador. Elige una nave, pon `quick@espresso.space` en el correo electrónico, establece la prioridad en «Baja» y, en la
 descripción: «El núcleo de warp zumba en si bemol». Haz clic en «Solicitar reparación» y… aparece un
-mensaje emergente. Es un buen punto que podemos comprobar. Nuestra prueba también se asegurará de que el ticket se haya
-creado en la base de datos.
+mensaje emergente. Es un buen punto que podemos comprobar. Nuestra prueba también se asegurará de que el ticket se haya creado en la base de datos.
 
 ## El `BookRepairTest`
 
@@ -50,10 +49,7 @@ estructura, pero podemos usar un array anidado. Para el segundo argumento de ` `
 con una clave ` `book_repair` `: el nombre del formulario. Sus datos utilizan los nombres que hay entre corchetes.
 
 El primer campo es `book_repair[ship]`, así que añade `ship`. Es un menú desplegable, así que el valor es
-el ID del barco, como cadena: `$ship->getId()`. El siguiente campo es
-`reporterEmail`: configúralo como `captain@shipshape.space`. Luego viene la prioridad. Son
-botones de opción, todos llamados `book_repair[priority]`, y cada uno tiene un `value`. Configura`priority` como `low`. El último campo es el área de texto de la descripción: configura `description` como
-«El núcleo de warp zumba en si bemol»:
+el ID del barco, como cadena: `$ship->getId()`. El siguiente campo es `reporterEmail`: configúralo como `captain@shipshape.space`. Luego viene la prioridad. Son botones de opción, todos llamados `book_repair[priority]`, y cada uno tiene un `value`. Configura `priority` como `low`. El último campo es el área de texto de la descripción: configura `description` como «El núcleo de warp zumba en si bemol»:
 
 [[[ code('5708229d12f02459b40b1ae0bcdceb13') ]]]
 
@@ -63,7 +59,7 @@ Cuando se envía este formulario, se produce una redirección. Compruébalo con
 `$this->assertResponseRedirects()`. Podemos indicar a dónde debe redirigir.
 Tras enviarlo, llegamos a la página de la nave, así que introduce `'/ships/'.$ship->getSlug()`.
 
-Al enviar el formulario, la redirección no se produce automáticamente: se intercepta. Para
+Al enviar el formulario, la redirección no se realiza automáticamente: se intercepta. Para
 seguirla, llama a `$client->followRedirect()`.
 
 Ahora comprueba el mensaje flash con `$this->assertSelectorTextContains()`, mirando dentro de
@@ -95,8 +91,7 @@ symfony php bin/phpunit
 
 ## Aserciones de la base de datos
 
-A continuación, unas verificaciones de la base de datos. Primero, haz lo contrario de nuestra pre-verificación: comprueba
-que ahora hay un ticket con `RepairTicketFactory::assert()->count(1)`.
+A continuación, unas verificaciones de la base de datos. Primero, haz lo contrario de nuestra pre-verificación: comprueba que ahora hay un ticket con `RepairTicketFactory::assert()->count(1)`.
 
 Después, recupera ese ticket para que podamos hacer afirmaciones sobre él. Sabemos que solo hay uno, así que
 escribe `$ticket = RepairTicketFactory::first()`. Ese es sin duda el que
