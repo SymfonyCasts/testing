@@ -188,16 +188,16 @@ En el directorio Feature/, crea una
 nueva clase PHP llamada FeatureTestCase.
 
 00:03:45.316 --> 00:03:52.106 align:middle
-Ponla como abstract, haz que herede de WebTestCase
-y añade el atributo #[ResetDatabase] encima:
+Haz que sea de tipo abstract, haz que extienda
+WebTestCase y añade el atributo #[ResetDatabase] encima:
 
 00:03:52.726 --> 00:03:56.676 align:middle
-Ahora, en ShipTest, haz que herede
+Ahora, en ShipTest, haz que extienda
 de FeatureTestCase en su lugar.
 
 00:03:57.886 --> 00:04:01.586 align:middle
 Elimina #[ResetDatabase], ya
-que se hereda de la clase padre,
+que eso se hereda de la clase padre,
 
 00:04:01.786 --> 00:04:06.186 align:middle
 y elimina esas dos importaciones: nuestro
