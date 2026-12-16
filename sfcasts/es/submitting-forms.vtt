@@ -182,36 +182,35 @@ Pon « priority » en « low ».
 
 00:03:15.746 --> 00:03:25.286 align:middle
 El último campo es el área de texto de la descripción:
-pon « description » en «The warp core hums in B-flat»:
+pon description en «El núcleo de warp zumba en si bemol»:
 
 00:03:26.866 --> 00:03:29.006 align:middle
-Cuando envías este formulario, te redirige.
+Cuando se envía este formulario,
+se produce una redirección
 
 00:03:29.186 --> 00:03:32.736 align:middle
 Compruébalo con
 $this->assertResponseRedirects().
 
 00:03:33.226 --> 00:03:35.276 align:middle
-Podemos pasar la URL a la
-que debería redirigir.
+Podemos indicar a dónde debe redirigir.
 
 00:03:35.276 --> 00:03:40.766 align:middle
 Tras enviarlo, llegamos a la página de la nave,
 así que pasa '/ships/'.$ship->getSlug().
 
 00:03:40.956 --> 00:03:43.306 align:middle
-Al enviar
+Al enviar el formulario,
 
 00:03:43.306 --> 00:03:48.076 align:middle
-el formulario, la redirección no se realiza
+la redirección no se realiza
 automáticamente: se intercepta. Para
 
 00:03:48.456 --> 00:03:51.616 align:middle
-seguirla, llama a
-$client->followRedirect(). Ahora
+seguirla, llama a $client->followRedirect().
 
 00:03:52.456 --> 00:03:53.876 align:middle
-comprueba el mensaje flash con
+Ahora comprueba el mensaje flash con
 
 00:03:53.876 --> 00:03:58.506 align:middle
 $this->assertSelectorTextContains(),
