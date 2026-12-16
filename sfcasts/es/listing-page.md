@@ -56,17 +56,13 @@ Genial: ¡ha pasado!
 
 ## Comprobando los nombres de las naves
 
-A continuación, comprobemos que vemos los nombres correctos de las naves. Para averiguar cómo aparecen en la lista,
-haz clic con el botón derecho en una de ellas y selecciona «Inspeccionar». El nombre está en una etiqueta `h2`, dentro de un elemento
-de lista, en una lista desordenada, dentro de `main`. Podemos usar eso para refinar nuestro
-selector.
+A continuación, comprobemos que vemos los nombres correctos de las naves. Para averiguar cómo aparecen en la lista, haz clic con el botón derecho en una de ellas y selecciona «Inspeccionar». El nombre está en una etiqueta `h2`, dentro de un elemento de lista, en una lista desordenada, dentro de `main`. Podemos usar eso para refinar nuestro selector.
 
 Escribe `$this->assertAnySelectorTextContains()` con `main ul h2`. Con eso debería bastar.
 Debería contener «Ship A». Duplica esto para Ship B y luego otra vez
 para... recuerda, no deberíamos ver Ship C, así que este es Ship D.
 
-Para asegurarnos de que no vemos el «Ship C», usa `assertAnySelectorTextNotContains()`: pasa
-`main` y «Ship C»:
+Para asegurarnos de que no vemos el «Ship C», usa `assertAnySelectorTextNotContains()`: pasa `main` y «Ship C»:
 
 [[[ code('bcc13df161f77be67ddd2bdd1e63e429') ]]]
 
@@ -82,8 +78,7 @@ teníamos 16 aserciones y ahora tenemos 24.
 ## Una clase base `FeatureTestCase`
 
 Antes de seguir adelante, no quiero añadir `#[ResetDatabase]` a cada clase de prueba.
-Una buena práctica es crear una clase base para todas tus pruebas de funcionalidades. En el directorio `Feature/`
-, crea una nueva clase PHP llamada `FeatureTestCase`. Haz que sea de tipo `abstract`, haz que
+Una buena práctica es crear una clase base para todas tus pruebas de funcionalidades. En el directorio `Feature/`, crea una nueva clase PHP llamada `FeatureTestCase`. Haz que sea de tipo `abstract`, haz que
 extienda `WebTestCase`, y añade el atributo `#[ResetDatabase]` encima:
 
 [[[ code('478bbcc589b1d57b0cc76ad9a3bce5d9') ]]]
